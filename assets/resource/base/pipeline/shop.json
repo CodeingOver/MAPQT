@@ -1,34 +1,17 @@
 {
-    "PQT_Shop_Entry": {
-        "recognition": "DirectHit",
-        "action": "DoNothing",
-        "post_delay": 500,
-        "next": [
-            "PQT_Shop_FreeGiftGate"
-        ]
-    },
-    "PQT_Shop_FreeGiftGate": {
-        "recognition": "DirectHit",
-        "action": "DoNothing",
-        "next": [
-            "PQT_Shop_Open",
-            "PQT_Shop_FreeSummonGate"
-        ]
-    },
-    "PQT_Shop_Open": {
+    "PQT_ShopFreeGift_Entry": {
         "recognition": "OCR",
-        "roi": [0, 0, 720, 1280],
+        "roi": [505, 1180, 110, 0],
         "expected": [
-            "(?i)Shop",
-            "(?i)Store",
-            "(?i)Bundle"
+            "(?i)^Shop$"
         ],
         "action": "Click",
-        "post_delay": 1200,
+        "target_offset": [0, -30, 0, 0],
+        "post_delay": 1500,
         "timeout": 6000,
         "next": [
             "PQT_Shop_ClaimFree",
-            "PQT_Shop_FreeSummonGate"
+            "PQT_ReturnHome"
         ]
     },
     "PQT_Shop_ClaimFree": {
@@ -46,26 +29,17 @@
         "next": [
             "PQT_ConfirmButton",
             "PQT_Shop_ClaimFree",
-            "PQT_Shop_FreeSummonGate"
-        ]
-    },
-    "PQT_Shop_FreeSummonGate": {
-        "recognition": "DirectHit",
-        "action": "DoNothing",
-        "next": [
-            "PQT_Summon_Open",
             "PQT_ReturnHome"
         ]
     },
-    "PQT_Summon_Open": {
+    "PQT_FreeSummon_Entry": {
         "recognition": "OCR",
-        "roi": [0, 760, 720, 520],
+        "roi": [390, 1180, 130, 0],
         "expected": [
-            "(?i)Summon",
-            "(?i)Recruit",
-            "(?i)Gacha"
+            "(?i)^Summon$"
         ],
         "action": "Click",
+        "target_offset": [0, -30, 0, 0],
         "post_delay": 1500,
         "timeout": 6000,
         "next": [
@@ -77,11 +51,11 @@
         "recognition": "OCR",
         "roi": [40, 600, 640, 580],
         "expected": [
-            "(?i)Free"
+            "(?i)^Free$"
         ],
         "action": "Click",
         "post_delay": 2000,
-        "max_hit": 2,
+        "max_hit": 3,
         "timeout": 5000,
         "next": [
             "PQT_ConfirmButton",

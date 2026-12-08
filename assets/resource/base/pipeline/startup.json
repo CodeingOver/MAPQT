@@ -2,61 +2,104 @@
     "PQT_StartGame": {
         "action": "StartApp",
         "package": "com.emm.erolabs",
-        "post_delay": 3000,
-        "next": []
+        "post_delay": 3500,
+        "next": [
+            "PQT_Startup_WaitLogin"
+        ]
     },
-    "PQT_Startup_WaitReady": {
+    "PQT_Startup_WaitLogin": {
         "recognition": "DirectHit",
         "action": "DoNothing",
-        "post_delay": 2000,
-        "timeout": 30000,
+        "timeout": 60000,
         "next": [
-            "PQT_Startup_TapToStart",
-            "PQT_Startup_DailyCheckIn",
-            "PQT_DismissPopup",
-            "PQT_Reconnect",
-            "PQT_Lobby_Marker"
-        ]
-    },
-    "PQT_Startup_TapToStart": {
-        "recognition": "OCR",
-        "roi": [80, 720, 560, 480],
-        "expected": [
-            "(?i)Tap.*Start",
-            "(?i)Touch.*Start",
-            "(?i)Start Game",
-            "(?i)Enter",
-            "(?i)Play"
-        ],
-        "action": "Click",
-        "post_delay": 2500,
-        "max_hit": 5,
-        "timeout": 12000,
-        "next": [
-            "PQT_Startup_DailyCheckIn",
-            "PQT_DismissPopup",
+            "PQT_Startup_TapEnter",
+            "PQT_Startup_ClosePopup",
             "PQT_Reconnect",
             "PQT_Lobby_Marker",
-            "PQT_Startup_TapToStart"
+            "PQT_Lobby_CityMarker"
         ]
     },
-    "PQT_Startup_DailyCheckIn": {
+    "PQT_Startup_TapEnter": {
         "recognition": "OCR",
-        "roi": [60, 260, 600, 860],
+        "roi": [180, 1050, 360, 0],
+        "expected": [
+            "(?i)^Enter$",
+            "(?i)Tap.*Start",
+            "(?i)Touch.*Start",
+            "(?i)Start Game"
+        ],
+        "action": "Click",
+        "post_delay": 3000,
+        "max_hit": 5,
+        "timeout": 45000,
+        "next": [
+            "PQT_Startup_ClosePopup",
+            "PQT_Reconnect",
+            "PQT_Lobby_Marker",
+            "PQT_Lobby_CityMarker",
+            "PQT_Startup_TapEnter"
+        ]
+    },
+    "PQT_Startup_ClosePopup": {
+        "recognition": "OCR",
+        "roi": [410, 900, 300, 0],
+        "expected": [
+            "(?i)^Close$"
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "max_hit": 10,
+        "timeout": 15000,
+        "next": [
+            "PQT_Startup_ClosePopup",
+            "PQT_Reconnect",
+            "PQT_Lobby_Marker",
+            "PQT_Lobby_CityMarker"
+        ]
+    },
+    "PQT_DailyCheckIn_Entry": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 500,
+        "next": [
+            "PQT_Startup_ClosePopup",
+            "PQT_DailyCheckIn_OpenBonus",
+            "PQT_DailyCheckIn_Claim"
+        ]
+    },
+    "PQT_DailyCheckIn_OpenBonus": {
+        "recognition": "OCR",
+        "roi": [0, 175, 130, 290],
+        "expected": [
+            "(?i)^Bonus$"
+        ],
+        "action": "Click",
+        "target_offset": [0, -35, 0, 0],
+        "post_delay": 1500,
+        "timeout": 6000,
+        "next": [
+            "PQT_DailyCheckIn_Claim",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_DailyCheckIn_Claim": {
+        "recognition": "OCR",
+        "roi": [40, 240, 640, 880],
         "expected": [
             "(?i)Check.?in",
             "(?i)Sign.?in",
-            "(?i)Daily Reward",
-            "(?i)Claim"
+            "(?i)Claim",
+            "(?i)Collect"
         ],
         "action": "Click",
         "post_delay": 1200,
-        "max_hit": 4,
+        "max_hit": 6,
         "timeout": 6000,
         "next": [
             "PQT_ConfirmButton",
-            "PQT_DismissPopup",
-            "PQT_Lobby_Marker"
+            "PQT_Popup_Close",
+            "PQT_DailyCheckIn_Claim",
+            "PQT_ReturnHome"
         ]
     }
 }

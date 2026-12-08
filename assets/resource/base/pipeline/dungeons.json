@@ -1,0 +1,68 @@
+{
+    "PQT_Dungeons_Entry": {
+        "recognition": "OCR",
+        "roi": [0, 120, 720, 1080],
+        "expected": [
+            "(?i)Dungeons?",
+            "(?i)Abyss"
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "timeout": 6000,
+        "next": [
+            "PQT_Dungeons_SelectBranch",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_Dungeons_SelectBranch": {
+        "recognition": "OCR",
+        "roi": [0, 120, 720, 1080],
+        "expected": [
+            "(?i)Eye of the Abyss",
+            "(?i)Abyss"
+        ],
+        "action": "Click",
+        "post_delay": 1200,
+        "timeout": 6000,
+        "next": [
+            "PQT_Dungeons_Fight",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_Dungeons_Fight": {
+        "recognition": "OCR",
+        "roi": [60, 680, 600, 480],
+        "expected": [
+            "(?i)Challenge",
+            "(?i)Battle",
+            "(?i)Fight",
+            "(?i)Start"
+        ],
+        "action": "Click",
+        "post_delay": 2500,
+        "max_hit": 5,
+        "timeout": 6000,
+        "next": [
+            "PQT_Dungeons_Result",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_Dungeons_Result": {
+        "recognition": "OCR",
+        "roi": [40, 180, 640, 980],
+        "expected": [
+            "(?i)Victory",
+            "(?i)Defeat",
+            "(?i)Next",
+            "(?i)Confirm",
+            "(?i)Continue"
+        ],
+        "action": "Click",
+        "post_delay": 1800,
+        "timeout": 120000,
+        "next": [
+            "PQT_Dungeons_Fight",
+            "PQT_ReturnHome"
+        ]
+    }
+}

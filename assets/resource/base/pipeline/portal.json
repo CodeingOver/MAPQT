@@ -1,0 +1,132 @@
+{
+    "PQT_Portal_Entry": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "PQT_Portal_TapOCR",
+            "PQT_Portal_TapBuilding"
+        ]
+    },
+    "PQT_Portal_TapOCR": {
+        "recognition": "OCR",
+        "roi": [40, 370, 260, 130],
+        "expected": [
+            "(?i)^PORTAL$"
+        ],
+        "action": "Click",
+        "target_offset": [0, 140, 0, 0],
+        "post_delay": 1500,
+        "timeout": 2000,
+        "next": [
+            "PQT_Portal_SelectType",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_Portal_TapBuilding": {
+        "recognition": "OCR",
+        "roi": [570, 340, 150, 180],
+        "expected": [
+            "(?i)MailBox",
+            "(?i)Achievements"
+        ],
+        "action": "Click",
+        "target": [125, 565, 70, 95],
+        "post_delay": 1500,
+        "timeout": 4000,
+        "next": [
+            "PQT_Portal_SelectType",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_Portal_SelectType": {
+        "recognition": "OCR",
+        "roi": [20, 140, 680, 1020],
+        "expected": [
+            "(?i)Energy"
+        ],
+        "action": "Click",
+        "post_delay": 1200,
+        "timeout": 6000,
+        "next": [
+            "PQT_Portal_Dispatch",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_Portal_Dispatch": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "PQT_Portal_Sweep",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_Portal_Sweep": {
+        "recognition": "OCR",
+        "roi": [40, 620, 640, 560],
+        "expected": [
+            "(?i)Sweep",
+            "(?i)Raid",
+            "(?i)Quick Clear"
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "max_hit": 3,
+        "timeout": 6000,
+        "next": [
+            "PQT_ConfirmButton",
+            "PQT_Portal_Sweep",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_Portal_BattleStart": {
+        "recognition": "OCR",
+        "roi": [80, 740, 560, 440],
+        "expected": [
+            "(?i)Battle",
+            "(?i)Fight",
+            "(?i)Start",
+            "(?i)Challenge"
+        ],
+        "action": "Click",
+        "post_delay": 2500,
+        "max_hit": 3,
+        "timeout": 6000,
+        "next": [
+            "PQT_Portal_Auto",
+            "PQT_Portal_Victory",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_Portal_Auto": {
+        "recognition": "OCR",
+        "roi": [0, 0, 720, 320],
+        "expected": [
+            "(?i)^Auto$"
+        ],
+        "action": "Click",
+        "post_delay": 3000,
+        "max_hit": 2,
+        "timeout": 10000,
+        "next": [
+            "PQT_Portal_Victory",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_Portal_Victory": {
+        "recognition": "OCR",
+        "roi": [60, 180, 600, 960],
+        "expected": [
+            "(?i)Victory",
+            "(?i)Win",
+            "(?i)Clear",
+            "(?i)Continue"
+        ],
+        "action": "Click",
+        "post_delay": 2000,
+        "timeout": 120000,
+        "next": [
+            "PQT_Portal_BattleStart",
+            "PQT_ReturnHome"
+        ]
+    }
+}

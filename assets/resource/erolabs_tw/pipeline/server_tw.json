@@ -5,20 +5,49 @@
     "PQT_StopGame": {
         "package": "com.emm.erolabs"
     },
-    "PQT_Lobby_Marker": {
+    "PQT_Popup_Close": {
         "expected": [
-            "主頁",
-            "大廳",
-            "主線",
-            "戰鬥",
-            "冒險"
+            "關閉",
+            "(?i)^Close$"
         ]
     },
-    "PQT_ReturnHome": {
+    "PQT_Popup_Close_WithDontShow": {
         "expected": [
+            "今日不再顯示",
+            "今天不再提示",
+            "(?i)Don.?t show again"
+        ]
+    },
+    "PQT_Lobby_Marker": {
+        "expected": [
+            "信箱",
+            "郵箱",
+            "成就",
+            "任務",
+            "(?i)MailBox",
+            "(?i)Achievements"
+        ]
+    },
+    "PQT_Lobby_CityMarker": {
+        "expected": [
+            "競技場",
+            "劇情",
+            "主線",
+            "(?i)^ARENA$",
+            "(?i)^STORY$"
+        ]
+    },
+    "PQT_TapMainTab": {
+        "expected": [
+            "主城",
             "主頁",
+            "(?i)^Main$"
+        ]
+    },
+    "PQT_TapBackButton": {
+        "expected": [
             "返回",
-            "回大廳"
+            "關閉"
         ]
     },
     "PQT_DismissPopup": {
@@ -45,26 +74,43 @@
             "重試"
         ]
     },
-    "PQT_Startup_TapToStart": {
+    "PQT_Startup_TapEnter": {
         "expected": [
-            "點擊開始",
-            "開始遊戲",
             "進入遊戲",
-            "輕觸開始"
+            "進入",
+            "開始遊戲",
+            "點擊開始",
+            "(?i)^Enter$"
         ]
     },
-    "PQT_Startup_DailyCheckIn": {
+    "PQT_Startup_ClosePopup": {
+        "expected": [
+            "關閉",
+            "(?i)^Close$"
+        ]
+    },
+    "PQT_DailyCheckIn_OpenBonus": {
+        "expected": [
+            "福利",
+            "獎勵",
+            "簽到",
+            "(?i)^Bonus$"
+        ]
+    },
+    "PQT_DailyCheckIn_Claim": {
         "expected": [
             "簽到",
             "每日簽到",
-            "登入獎勵",
-            "領取"
+            "領取",
+            "收取"
         ]
     },
-    "PQT_Mail_Open": {
+    "PQT_Mail_Entry": {
         "expected": [
             "信箱",
-            "郵件"
+            "郵箱",
+            "郵件",
+            "(?i)MailBox"
         ]
     },
     "PQT_Mail_ClaimAll": {
@@ -74,39 +120,61 @@
             "領取全部"
         ]
     },
-    "PQT_Quest_OpenDaily": {
+    "PQT_Friends_Entry": {
         "expected": [
-            "任務",
-            "每日任務",
-            "日常"
+            "好友",
+            "朋友",
+            "(?i)^Friends?$"
         ]
     },
-    "PQT_Quest_ClaimAll": {
+    "PQT_Friends_SendReceive": {
+        "expected": [
+            "一鍵領取",
+            "一鍵贈送",
+            "全部領取",
+            "全部贈送"
+        ]
+    },
+    "PQT_DailyQuest_Entry": {
+        "expected": [
+            "成就",
+            "任務",
+            "(?i)Achievements?"
+        ]
+    },
+    "PQT_DailyQuest_ClaimAll": {
         "expected": [
             "一鍵領取",
             "全部領取",
             "領取"
         ]
     },
-    "PQT_Quest_OpenWeekly": {
+    "PQT_WeeklyQuest_Entry": {
+        "expected": [
+            "成就",
+            "任務",
+            "(?i)Achievements?"
+        ]
+    },
+    "PQT_WeeklyQuest_Tab": {
         "expected": [
             "每週",
             "週任務",
             "周常"
         ]
     },
-    "PQT_Quest_WeeklyClaimAll": {
+    "PQT_WeeklyQuest_ClaimAll": {
         "expected": [
             "一鍵領取",
             "全部領取",
             "領取"
         ]
     },
-    "PQT_Shop_Open": {
+    "PQT_ShopFreeGift_Entry": {
         "expected": [
             "商店",
             "商城",
-            "禮包"
+            "(?i)^Shop$"
         ]
     },
     "PQT_Shop_ClaimFree": {
@@ -115,11 +183,11 @@
             "免費禮包"
         ]
     },
-    "PQT_Summon_Open": {
+    "PQT_FreeSummon_Entry": {
         "expected": [
             "召喚",
             "招募",
-            "扭蛋"
+            "(?i)^Summon$"
         ]
     },
     "PQT_Summon_TapFree": {
@@ -127,74 +195,303 @@
             "免費"
         ]
     },
-    "PQT_Stage_SweepTap": {
+    "PQT_Story_Entry": {
         "expected": [
-            "掃蕩",
-            "快速通關",
-            "快速掃蕩"
+            "劇情",
+            "故事",
+            "主線",
+            "(?i)^STORY$"
         ]
     },
-    "PQT_Stage_BattleStart": {
+    "PQT_Story_Difficulty": {
+        "expected": [
+            "普通",
+            "(?i)^Normal$"
+        ]
+    },
+    "PQT_Story_Sweep": {
+        "expected": [
+            "掃蕩",
+            "快速掃蕩",
+            "快速通關"
+        ]
+    },
+    "PQT_Story_BattleStart": {
         "expected": [
             "戰鬥",
             "出擊",
-            "開始戰鬥",
-            "挑戰"
+            "挑戰",
+            "開始"
         ]
     },
-    "PQT_Stage_EnableAuto": {
+    "PQT_Story_Auto": {
         "expected": [
             "自動",
             "(?i)^Auto$"
         ]
     },
-    "PQT_Stage_Victory": {
+    "PQT_Story_Victory": {
         "expected": [
             "勝利",
             "通關",
             "繼續"
         ]
     },
-    "PQT_Arena_Open": {
+    "PQT_Portal_TapOCR": {
+        "expected": [
+            "傳送門",
+            "副本",
+            "(?i)^PORTAL$"
+        ]
+    },
+    "PQT_Portal_TapBuilding": {
+        "expected": [
+            "信箱",
+            "成就",
+            "(?i)MailBox",
+            "(?i)Achievements"
+        ]
+    },
+    "PQT_Portal_Sweep": {
+        "expected": [
+            "掃蕩",
+            "快速通關"
+        ]
+    },
+    "PQT_Portal_BattleStart": {
+        "expected": [
+            "戰鬥",
+            "出擊",
+            "挑戰",
+            "開始"
+        ]
+    },
+    "PQT_Portal_Auto": {
+        "expected": [
+            "自動",
+            "(?i)^Auto$"
+        ]
+    },
+    "PQT_Portal_Victory": {
+        "expected": [
+            "勝利",
+            "通關",
+            "繼續"
+        ]
+    },
+    "PQT_Explore_TapOCR": {
+        "expected": [
+            "探索",
+            "派遣",
+            "(?i)EXPLORE"
+        ]
+    },
+    "PQT_Explore_TapBuilding": {
+        "expected": [
+            "信箱",
+            "成就",
+            "(?i)MailBox",
+            "(?i)Achievements"
+        ]
+    },
+    "PQT_Explore_ClaimDone": {
+        "expected": [
+            "領取",
+            "完成"
+        ]
+    },
+    "PQT_Explore_AutoSelect": {
+        "expected": [
+            "自動選擇",
+            "一鍵選擇",
+            "(?i)Auto.?Select"
+        ]
+    },
+    "PQT_Explore_Start": {
+        "expected": [
+            "開始",
+            "確認",
+            "派遣"
+        ]
+    },
+    "PQT_Arena_Entry": {
         "expected": [
             "競技場",
-            "(?i)PvP"
+            "(?i)^ARENA$"
         ]
     },
-    "PQT_Arena_Challenge": {
+    "PQT_Arena_OpenNormal": {
+        "expected": [
+            "競技場",
+            "普通競技場",
+            "(?i)^Arena$"
+        ]
+    },
+    "PQT_Arena_Fight": {
         "expected": [
             "挑戰",
             "戰鬥"
         ]
     },
-    "PQT_Boss_Open": {
+    "PQT_Arena_Result": {
         "expected": [
-            "(?i)Boss",
-            "世界王",
-            "首領",
-            "公會王"
+            "勝利",
+            "失敗",
+            "確認",
+            "繼續"
         ]
     },
-    "PQT_Boss_Challenge": {
+    "PQT_GrandArena_Entry": {
+        "expected": [
+            "競技場",
+            "(?i)^ARENA$"
+        ]
+    },
+    "PQT_GrandArena_Open": {
+        "expected": [
+            "巔峰競技場",
+            "大競技場",
+            "(?i)Grand\\s*Arena"
+        ]
+    },
+    "PQT_GrandArena_Fight": {
         "expected": [
             "挑戰",
-            "掃蕩",
-            "進攻",
             "戰鬥"
         ]
     },
-    "PQT_Tower_Open": {
+    "PQT_GrandArena_Result": {
+        "expected": [
+            "勝利",
+            "失敗",
+            "確認",
+            "繼續"
+        ]
+    },
+    "PQT_Tower_TapOCR": {
         "expected": [
             "高塔",
             "爬塔",
-            "試煉之塔"
+            "(?i)^TOWER$"
         ]
     },
-    "PQT_Tower_Challenge": {
+    "PQT_Tower_TapBuilding": {
+        "expected": [
+            "信箱",
+            "成就",
+            "(?i)MailBox",
+            "(?i)Achievements"
+        ]
+    },
+    "PQT_Tower_Reset": {
+        "expected": [
+            "重置",
+            "(?i)^Reset$"
+        ]
+    },
+    "PQT_Tower_Difficulty": {
+        "expected": [
+            "普通",
+            "(?i)^Normal$"
+        ]
+    },
+    "PQT_Tower_Fight": {
         "expected": [
             "挑戰",
+            "戰鬥",
+            "掃蕩"
+        ]
+    },
+    "PQT_Dungeons_Entry": {
+        "expected": [
+            "地下城",
+            "地牢",
+            "深淵",
+            "(?i)Dungeons?"
+        ]
+    },
+    "PQT_Dungeons_Fight": {
+        "expected": [
+            "挑戰",
+            "戰鬥",
+            "開始"
+        ]
+    },
+    "PQT_Dungeons_Result": {
+        "expected": [
+            "勝利",
+            "失敗",
+            "下一層",
+            "確認",
+            "繼續"
+        ]
+    },
+    "PQT_Invasion_Entry": {
+        "expected": [
+            "入侵",
+            "首領",
+            "(?i)Invasion"
+        ]
+    },
+    "PQT_Invasion_Fight": {
+        "expected": [
+            "挑戰",
+            "進攻",
+            "戰鬥",
+            "掃蕩"
+        ]
+    },
+    "PQT_Invasion_Auto": {
+        "expected": [
+            "自動",
+            "(?i)^Auto$"
+        ]
+    },
+    "PQT_Invasion_Result": {
+        "expected": [
+            "勝利",
+            "確認",
+            "繼續",
+            "關閉"
+        ]
+    },
+    "PQT_FactionWar_Entry": {
+        "expected": [
+            "陣營戰",
+            "(?i)Faction\\s*War"
+        ]
+    },
+    "PQT_FactionWar_Sweep": {
+        "expected": [
             "掃蕩",
-            "戰鬥"
+            "戰鬥",
+            "領取"
+        ]
+    },
+    "PQT_MonthlyCarnival_Entry": {
+        "expected": [
+            "嘉年華",
+            "(?i)Carnival"
+        ]
+    },
+    "PQT_MonthlyCarnival_Claim": {
+        "expected": [
+            "一鍵領取",
+            "領取"
+        ]
+    },
+    "PQT_TreasureHunt_Entry": {
+        "expected": [
+            "尋寶",
+            "(?i)Treasure\\s*Hunt"
+        ]
+    },
+    "PQT_TreasureHunt_AutoDraw": {
+        "expected": [
+            "自動抽取",
+            "自動",
+            "領取",
+            "(?i)Auto\\s*Draw"
         ]
     }
 }

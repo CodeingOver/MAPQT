@@ -15,8 +15,9 @@ Trợ lý tự động hóa cho **Project QT** xây dựng trên **[MaaFramework
 
 | Phiên bản | Phạm vi |
 | :--- | :--- |
-| **`v0.1.0` (Hiện tại)** | Hạ tầng hoàn chỉnh, Shizuku + Màn hình ảo dọc `720×1280`, nút chụp ảnh gốc, OTA 1 chạm, **Khởi động game** & **Đóng game** chạy thật; 4 nhóm tác vụ hằng ngày dạng khung OCR chờ hiệu chỉnh. |
-| **`v0.2.0+` (Tiếp theo)** | Hiệu chỉnh chính xác `roi` / OCR / Template từ ảnh chụp `720×1280` thật cho: tắt popup & điểm danh, nhận Thư & Nhiệm vụ ngày/tuần, quà miễn phí Shop, quét ải/Auto tiêu thể lực, Đấu trường / Boss / Tháp. |
+| **`v0.1.1` (Hiện tại)** | Tách thành **20 nhiệm vụ riêng lẻ chuẩn MAA** trong **6 nhóm** (`Hệ thống`, `Nhận thưởng`, `Cửa hàng`, `Tiêu thể lực`, `PvP & Leo tháp`, `Sự kiện`); hiệu chỉnh thật **bấm `Enter` vào game**, **đóng popup `Close` (`Don't show again today`)**, và toàn bộ nút vào từ sảnh chính (`MailBox`, `Achievements`, `Bonus`, `Shop`, `Summon`, `Friends`, `Main`, `STORY`, `ARENA`, `PORTAL`, `EXPLORE`, `TOWER`). |
+| **`v0.1.0`** | Hạ tầng Shizuku + Màn hình ảo dọc `720×1280`, nút chụp ảnh gốc, OTA 1 chạm, `StartApp` / `StopApp`. |
+| **`v0.2.0+` (Tiếp theo)** | Hiệu chỉnh các màn hình **bên trong** từng chế độ từ ảnh chụp `720×1280` thật (Hộp thư, Bạn bè, Nhiệm vụ, Shop, Summon, Story, Portal, Explore, Arena, Grand Arena, Tower, Dungeons, Invasion, Event). |
 
 ## Cài đặt trên Android (Shizuku)
 

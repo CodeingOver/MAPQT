@@ -1,0 +1,86 @@
+{
+    "PQT_DailyQuest_Entry": {
+        "recognition": "OCR",
+        "roi": [570, 340, 150, 290],
+        "expected": [
+            "(?i)Achievements?",
+            "(?i)Quest",
+            "(?i)Mission"
+        ],
+        "action": "Click",
+        "target_offset": [0, -25, 0, 0],
+        "post_delay": 1200,
+        "timeout": 6000,
+        "next": [
+            "PQT_DailyQuest_ClaimAll",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_DailyQuest_ClaimAll": {
+        "recognition": "OCR",
+        "roi": [60, 220, 600, 980],
+        "expected": [
+            "(?i)Claim All",
+            "(?i)Collect All",
+            "(?i)Claim"
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "max_hit": 8,
+        "timeout": 5000,
+        "next": [
+            "PQT_ConfirmButton",
+            "PQT_DailyQuest_ClaimAll",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_WeeklyQuest_Entry": {
+        "recognition": "OCR",
+        "roi": [570, 340, 150, 290],
+        "expected": [
+            "(?i)Achievements?",
+            "(?i)Quest",
+            "(?i)Mission"
+        ],
+        "action": "Click",
+        "target_offset": [0, -25, 0, 0],
+        "post_delay": 1200,
+        "timeout": 6000,
+        "next": [
+            "PQT_WeeklyQuest_Tab",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_WeeklyQuest_Tab": {
+        "recognition": "OCR",
+        "roi": [0, 80, 720, 340],
+        "expected": [
+            "(?i)Weekly"
+        ],
+        "action": "Click",
+        "post_delay": 1200,
+        "timeout": 5000,
+        "next": [
+            "PQT_WeeklyQuest_ClaimAll",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_WeeklyQuest_ClaimAll": {
+        "recognition": "OCR",
+        "roi": [60, 220, 600, 980],
+        "expected": [
+            "(?i)Claim All",
+            "(?i)Collect All",
+            "(?i)Claim"
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "max_hit": 8,
+        "timeout": 5000,
+        "next": [
+            "PQT_ConfirmButton",
+            "PQT_WeeklyQuest_ClaimAll",
+            "PQT_ReturnHome"
+        ]
+    }
+}
