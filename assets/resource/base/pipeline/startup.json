@@ -1,0 +1,62 @@
+{
+    "PQT_StartGame": {
+        "action": "StartApp",
+        "package": "com.emm.erolabs",
+        "post_delay": 3000,
+        "next": []
+    },
+    "PQT_Startup_WaitReady": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 2000,
+        "timeout": 30000,
+        "next": [
+            "PQT_Startup_TapToStart",
+            "PQT_Startup_DailyCheckIn",
+            "PQT_DismissPopup",
+            "PQT_Reconnect",
+            "PQT_Lobby_Marker"
+        ]
+    },
+    "PQT_Startup_TapToStart": {
+        "recognition": "OCR",
+        "roi": [80, 720, 560, 480],
+        "expected": [
+            "(?i)Tap.*Start",
+            "(?i)Touch.*Start",
+            "(?i)Start Game",
+            "(?i)Enter",
+            "(?i)Play"
+        ],
+        "action": "Click",
+        "post_delay": 2500,
+        "max_hit": 5,
+        "timeout": 12000,
+        "next": [
+            "PQT_Startup_DailyCheckIn",
+            "PQT_DismissPopup",
+            "PQT_Reconnect",
+            "PQT_Lobby_Marker",
+            "PQT_Startup_TapToStart"
+        ]
+    },
+    "PQT_Startup_DailyCheckIn": {
+        "recognition": "OCR",
+        "roi": [60, 260, 600, 860],
+        "expected": [
+            "(?i)Check.?in",
+            "(?i)Sign.?in",
+            "(?i)Daily Reward",
+            "(?i)Claim"
+        ],
+        "action": "Click",
+        "post_delay": 1200,
+        "max_hit": 4,
+        "timeout": 6000,
+        "next": [
+            "PQT_ConfirmButton",
+            "PQT_DismissPopup",
+            "PQT_Lobby_Marker"
+        ]
+    }
+}

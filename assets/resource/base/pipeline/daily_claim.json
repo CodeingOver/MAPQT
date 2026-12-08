@@ -1,0 +1,133 @@
+{
+    "PQT_DailyClaim_Entry": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 500,
+        "next": [
+            "PQT_Mail_Gate"
+        ]
+    },
+    "PQT_Mail_Gate": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "PQT_Mail_Open",
+            "PQT_DailyQuest_Gate"
+        ]
+    },
+    "PQT_Mail_Open": {
+        "recognition": "OCR",
+        "roi": [0, 0, 720, 420],
+        "expected": [
+            "(?i)Mail",
+            "(?i)Inbox"
+        ],
+        "action": "Click",
+        "post_delay": 1200,
+        "timeout": 6000,
+        "next": [
+            "PQT_Mail_ClaimAll",
+            "PQT_DailyQuest_Gate"
+        ]
+    },
+    "PQT_Mail_ClaimAll": {
+        "recognition": "OCR",
+        "roi": [60, 820, 600, 400],
+        "expected": [
+            "(?i)Claim All",
+            "(?i)Collect All",
+            "(?i)Receive All"
+        ],
+        "action": "Click",
+        "post_delay": 1200,
+        "max_hit": 2,
+        "timeout": 5000,
+        "next": [
+            "PQT_ConfirmButton",
+            "PQT_TapBlank",
+            "PQT_DailyQuest_Gate"
+        ]
+    },
+    "PQT_DailyQuest_Gate": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "PQT_Quest_OpenDaily",
+            "PQT_WeeklyQuest_Gate"
+        ]
+    },
+    "PQT_Quest_OpenDaily": {
+        "recognition": "OCR",
+        "roi": [0, 0, 720, 1280],
+        "expected": [
+            "(?i)Quest",
+            "(?i)Mission",
+            "(?i)Daily"
+        ],
+        "action": "Click",
+        "post_delay": 1200,
+        "timeout": 6000,
+        "next": [
+            "PQT_Quest_ClaimAll",
+            "PQT_WeeklyQuest_Gate"
+        ]
+    },
+    "PQT_Quest_ClaimAll": {
+        "recognition": "OCR",
+        "roi": [60, 220, 600, 980],
+        "expected": [
+            "(?i)Claim All",
+            "(?i)Collect All",
+            "(?i)Claim"
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "max_hit": 5,
+        "timeout": 5000,
+        "next": [
+            "PQT_ConfirmButton",
+            "PQT_Quest_ClaimAll",
+            "PQT_WeeklyQuest_Gate"
+        ]
+    },
+    "PQT_WeeklyQuest_Gate": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "PQT_Quest_OpenWeekly",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_Quest_OpenWeekly": {
+        "recognition": "OCR",
+        "roi": [0, 80, 720, 320],
+        "expected": [
+            "(?i)Weekly"
+        ],
+        "action": "Click",
+        "post_delay": 1200,
+        "timeout": 5000,
+        "next": [
+            "PQT_Quest_WeeklyClaimAll",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_Quest_WeeklyClaimAll": {
+        "recognition": "OCR",
+        "roi": [60, 220, 600, 980],
+        "expected": [
+            "(?i)Claim All",
+            "(?i)Collect All",
+            "(?i)Claim"
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "max_hit": 5,
+        "timeout": 5000,
+        "next": [
+            "PQT_ConfirmButton",
+            "PQT_Quest_WeeklyClaimAll",
+            "PQT_ReturnHome"
+        ]
+    }
+}

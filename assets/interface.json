@@ -1,0 +1,519 @@
+{
+    "interface_version": 2,
+    "name": "MAPQT",
+    "label": "$app_name",
+    "github": "https://github.com/CodeingOver/MAPQT",
+    "version": "v0.1.0",
+    "license": "LICENSE",
+    "description": "$app_desc",
+    "languages": {
+        "vi_vn": "locales/vi_vn.json",
+        "en_us": "locales/en_us.json",
+        "zh_tw": "locales/zh_tw.json"
+    },
+    "controller": [
+        {
+            "name": "ADB",
+            "label": "$controller_adb",
+            "type": "Adb"
+        }
+    ],
+    "resource": [
+        {
+            "name": "EROLABS (EN)",
+            "label": "$resource_erolabs_en",
+            "path": [
+                "resource/base",
+                "resource/erolabs"
+            ]
+        },
+        {
+            "name": "EROLABS (TW)",
+            "label": "$resource_erolabs_tw",
+            "path": [
+                "resource/base",
+                "resource/erolabs_tw"
+            ]
+        },
+        {
+            "name": "Nutaku (EN)",
+            "label": "$resource_nutaku_en",
+            "path": [
+                "resource/base",
+                "resource/nutaku"
+            ]
+        }
+    ],
+    "task": [
+        {
+            "name": "startup",
+            "label": "$task_startup",
+            "entry": "PQT_StartGame",
+            "default_check": true,
+            "description": "$desc_task_startup",
+            "option": [
+                "package_override",
+                "startup_mode"
+            ]
+        },
+        {
+            "name": "daily_claim",
+            "label": "$task_daily_claim",
+            "entry": "PQT_DailyClaim_Entry",
+            "default_check": false,
+            "description": "$desc_task_daily_claim",
+            "option": [
+                "claim_mail",
+                "claim_daily_quest",
+                "claim_weekly_quest"
+            ]
+        },
+        {
+            "name": "shop",
+            "label": "$task_shop",
+            "entry": "PQT_Shop_Entry",
+            "default_check": false,
+            "description": "$desc_task_shop",
+            "option": [
+                "shop_free_gift",
+                "shop_free_summon"
+            ]
+        },
+        {
+            "name": "stage_sweep",
+            "label": "$task_stage_sweep",
+            "entry": "PQT_StageSweep_Entry",
+            "default_check": false,
+            "description": "$desc_task_stage_sweep",
+            "option": [
+                "sweep_mode",
+                "sweep_repeat"
+            ]
+        },
+        {
+            "name": "arena_boss",
+            "label": "$task_arena_boss",
+            "entry": "PQT_ArenaBoss_Entry",
+            "default_check": false,
+            "description": "$desc_task_arena_boss",
+            "option": [
+                "run_arena",
+                "run_boss",
+                "run_tower"
+            ]
+        },
+        {
+            "name": "shutdown",
+            "label": "$task_shutdown",
+            "entry": "PQT_StopGame",
+            "default_check": false,
+            "description": "$desc_task_shutdown",
+            "option": [
+                "package_override"
+            ]
+        }
+    ],
+    "option": {
+        "package_override": {
+            "type": "select",
+            "label": "$opt_package_override",
+            "description": "$desc_opt_package_override",
+            "default_case": "default",
+            "cases": [
+                {
+                    "name": "default",
+                    "label": "$case_pkg_default"
+                },
+                {
+                    "name": "erolabs",
+                    "label": "$case_pkg_erolabs",
+                    "pipeline_override": {
+                        "PQT_StartGame": {
+                            "package": "com.emm.erolabs"
+                        },
+                        "PQT_StopGame": {
+                            "package": "com.emm.erolabs"
+                        }
+                    }
+                },
+                {
+                    "name": "nutaku",
+                    "label": "$case_pkg_nutaku",
+                    "pipeline_override": {
+                        "PQT_StartGame": {
+                            "package": "com.ignite.qt"
+                        },
+                        "PQT_StopGame": {
+                            "package": "com.ignite.qt"
+                        }
+                    }
+                },
+                {
+                    "name": "legacy_gs",
+                    "label": "$case_pkg_legacy",
+                    "pipeline_override": {
+                        "PQT_StartGame": {
+                            "package": "com.emm.gs"
+                        },
+                        "PQT_StopGame": {
+                            "package": "com.emm.gs"
+                        }
+                    }
+                }
+            ]
+        },
+        "startup_mode": {
+            "type": "select",
+            "label": "$opt_startup_mode",
+            "default_case": "launch_only",
+            "cases": [
+                {
+                    "name": "launch_only",
+                    "label": "$case_startup_launch_only",
+                    "pipeline_override": {
+                        "PQT_StartGame": {
+                            "next": []
+                        }
+                    }
+                },
+                {
+                    "name": "full",
+                    "label": "$case_startup_full",
+                    "pipeline_override": {
+                        "PQT_StartGame": {
+                            "next": [
+                                "PQT_Startup_WaitReady"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "claim_mail": {
+            "type": "select",
+            "label": "$opt_claim_mail",
+            "default_case": "on",
+            "cases": [
+                {
+                    "name": "on",
+                    "label": "$case_enabled",
+                    "pipeline_override": {
+                        "PQT_Mail_Gate": {
+                            "next": [
+                                "PQT_Mail_Open",
+                                "PQT_DailyQuest_Gate"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "off",
+                    "label": "$case_disabled",
+                    "pipeline_override": {
+                        "PQT_Mail_Gate": {
+                            "next": [
+                                "PQT_DailyQuest_Gate"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "claim_daily_quest": {
+            "type": "select",
+            "label": "$opt_claim_daily_quest",
+            "default_case": "on",
+            "cases": [
+                {
+                    "name": "on",
+                    "label": "$case_enabled",
+                    "pipeline_override": {
+                        "PQT_DailyQuest_Gate": {
+                            "next": [
+                                "PQT_Quest_OpenDaily",
+                                "PQT_WeeklyQuest_Gate"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "off",
+                    "label": "$case_disabled",
+                    "pipeline_override": {
+                        "PQT_DailyQuest_Gate": {
+                            "next": [
+                                "PQT_WeeklyQuest_Gate"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "claim_weekly_quest": {
+            "type": "select",
+            "label": "$opt_claim_weekly_quest",
+            "default_case": "on",
+            "cases": [
+                {
+                    "name": "on",
+                    "label": "$case_enabled",
+                    "pipeline_override": {
+                        "PQT_WeeklyQuest_Gate": {
+                            "next": [
+                                "PQT_Quest_OpenWeekly",
+                                "PQT_ReturnHome"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "off",
+                    "label": "$case_disabled",
+                    "pipeline_override": {
+                        "PQT_WeeklyQuest_Gate": {
+                            "next": [
+                                "PQT_ReturnHome"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "shop_free_gift": {
+            "type": "select",
+            "label": "$opt_shop_free_gift",
+            "default_case": "on",
+            "cases": [
+                {
+                    "name": "on",
+                    "label": "$case_enabled",
+                    "pipeline_override": {
+                        "PQT_Shop_FreeGiftGate": {
+                            "next": [
+                                "PQT_Shop_Open",
+                                "PQT_Shop_FreeSummonGate"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "off",
+                    "label": "$case_disabled",
+                    "pipeline_override": {
+                        "PQT_Shop_FreeGiftGate": {
+                            "next": [
+                                "PQT_Shop_FreeSummonGate"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "shop_free_summon": {
+            "type": "select",
+            "label": "$opt_shop_free_summon",
+            "default_case": "on",
+            "cases": [
+                {
+                    "name": "on",
+                    "label": "$case_enabled",
+                    "pipeline_override": {
+                        "PQT_Shop_FreeSummonGate": {
+                            "next": [
+                                "PQT_Summon_Open",
+                                "PQT_ReturnHome"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "off",
+                    "label": "$case_disabled",
+                    "pipeline_override": {
+                        "PQT_Shop_FreeSummonGate": {
+                            "next": [
+                                "PQT_ReturnHome"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "sweep_mode": {
+            "type": "select",
+            "label": "$opt_sweep_mode",
+            "default_case": "raid",
+            "cases": [
+                {
+                    "name": "raid",
+                    "label": "$case_sweep_raid",
+                    "pipeline_override": {
+                        "PQT_Stage_Dispatch": {
+                            "next": [
+                                "PQT_Stage_SweepTap",
+                                "PQT_ReturnHome"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "auto",
+                    "label": "$case_sweep_auto",
+                    "pipeline_override": {
+                        "PQT_Stage_Dispatch": {
+                            "next": [
+                                "PQT_Stage_BattleStart",
+                                "PQT_ReturnHome"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "sweep_repeat": {
+            "type": "select",
+            "label": "$opt_sweep_repeat",
+            "default_case": "3",
+            "cases": [
+                {
+                    "name": "1",
+                    "label": "$case_repeat_1",
+                    "pipeline_override": {
+                        "PQT_Stage_SweepTap": {
+                            "max_hit": 1
+                        },
+                        "PQT_Stage_BattleStart": {
+                            "max_hit": 1
+                        }
+                    }
+                },
+                {
+                    "name": "3",
+                    "label": "$case_repeat_3",
+                    "pipeline_override": {
+                        "PQT_Stage_SweepTap": {
+                            "max_hit": 3
+                        },
+                        "PQT_Stage_BattleStart": {
+                            "max_hit": 3
+                        }
+                    }
+                },
+                {
+                    "name": "5",
+                    "label": "$case_repeat_5",
+                    "pipeline_override": {
+                        "PQT_Stage_SweepTap": {
+                            "max_hit": 5
+                        },
+                        "PQT_Stage_BattleStart": {
+                            "max_hit": 5
+                        }
+                    }
+                },
+                {
+                    "name": "10",
+                    "label": "$case_repeat_10",
+                    "pipeline_override": {
+                        "PQT_Stage_SweepTap": {
+                            "max_hit": 10
+                        },
+                        "PQT_Stage_BattleStart": {
+                            "max_hit": 10
+                        }
+                    }
+                }
+            ]
+        },
+        "run_arena": {
+            "type": "select",
+            "label": "$opt_run_arena",
+            "default_case": "on",
+            "cases": [
+                {
+                    "name": "on",
+                    "label": "$case_enabled",
+                    "pipeline_override": {
+                        "PQT_Arena_Gate": {
+                            "next": [
+                                "PQT_Arena_Open",
+                                "PQT_Boss_Gate"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "off",
+                    "label": "$case_disabled",
+                    "pipeline_override": {
+                        "PQT_Arena_Gate": {
+                            "next": [
+                                "PQT_Boss_Gate"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "run_boss": {
+            "type": "select",
+            "label": "$opt_run_boss",
+            "default_case": "on",
+            "cases": [
+                {
+                    "name": "on",
+                    "label": "$case_enabled",
+                    "pipeline_override": {
+                        "PQT_Boss_Gate": {
+                            "next": [
+                                "PQT_Boss_Open",
+                                "PQT_Tower_Gate"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "off",
+                    "label": "$case_disabled",
+                    "pipeline_override": {
+                        "PQT_Boss_Gate": {
+                            "next": [
+                                "PQT_Tower_Gate"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "run_tower": {
+            "type": "select",
+            "label": "$opt_run_tower",
+            "default_case": "on",
+            "cases": [
+                {
+                    "name": "on",
+                    "label": "$case_enabled",
+                    "pipeline_override": {
+                        "PQT_Tower_Gate": {
+                            "next": [
+                                "PQT_Tower_Open",
+                                "PQT_ReturnHome"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "off",
+                    "label": "$case_disabled",
+                    "pipeline_override": {
+                        "PQT_Tower_Gate": {
+                            "next": [
+                                "PQT_ReturnHome"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}

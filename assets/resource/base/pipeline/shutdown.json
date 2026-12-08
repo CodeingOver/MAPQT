@@ -1,0 +1,7 @@
+{
+    "PQT_StopGame": {
+        "action": "StopApp",
+        "package": "com.emm.erolabs",
+        "post_delay": 1000
+    }
+}

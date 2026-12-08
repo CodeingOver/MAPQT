@@ -1,0 +1,8 @@
+{
+    "PQT_StartGame": {
+        "package": "com.emm.erolabs"
+    },
+    "PQT_StopGame": {
+        "package": "com.emm.erolabs"
+    }
+}

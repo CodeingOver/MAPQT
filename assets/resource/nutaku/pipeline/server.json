@@ -1,0 +1,8 @@
+{
+    "PQT_StartGame": {
+        "package": "com.ignite.qt"
+    },
+    "PQT_StopGame": {
+        "package": "com.ignite.qt"
+    }
+}

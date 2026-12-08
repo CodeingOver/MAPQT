@@ -1,0 +1,132 @@
+{
+    "PQT_ArenaBoss_Entry": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 500,
+        "next": [
+            "PQT_Arena_Gate"
+        ]
+    },
+    "PQT_Arena_Gate": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "PQT_Arena_Open",
+            "PQT_Boss_Gate"
+        ]
+    },
+    "PQT_Arena_Open": {
+        "recognition": "OCR",
+        "roi": [0, 120, 720, 1080],
+        "expected": [
+            "(?i)Arena",
+            "(?i)PvP"
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "timeout": 6000,
+        "next": [
+            "PQT_Arena_Challenge",
+            "PQT_Boss_Gate"
+        ]
+    },
+    "PQT_Arena_Challenge": {
+        "recognition": "OCR",
+        "roi": [40, 260, 640, 880],
+        "expected": [
+            "(?i)Challenge",
+            "(?i)Fight",
+            "(?i)Battle"
+        ],
+        "action": "Click",
+        "post_delay": 2500,
+        "max_hit": 5,
+        "timeout": 6000,
+        "next": [
+            "PQT_ConfirmButton",
+            "PQT_Boss_Gate"
+        ]
+    },
+    "PQT_Boss_Gate": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "PQT_Boss_Open",
+            "PQT_Tower_Gate"
+        ]
+    },
+    "PQT_Boss_Open": {
+        "recognition": "OCR",
+        "roi": [0, 120, 720, 1080],
+        "expected": [
+            "(?i)Boss",
+            "(?i)World Boss",
+            "(?i)Guild Boss"
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "timeout": 6000,
+        "next": [
+            "PQT_Boss_Challenge",
+            "PQT_Tower_Gate"
+        ]
+    },
+    "PQT_Boss_Challenge": {
+        "recognition": "OCR",
+        "roi": [60, 680, 600, 480],
+        "expected": [
+            "(?i)Challenge",
+            "(?i)Attack",
+            "(?i)Sweep",
+            "(?i)Battle"
+        ],
+        "action": "Click",
+        "post_delay": 2500,
+        "max_hit": 3,
+        "timeout": 6000,
+        "next": [
+            "PQT_ConfirmButton",
+            "PQT_Tower_Gate"
+        ]
+    },
+    "PQT_Tower_Gate": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "PQT_Tower_Open",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_Tower_Open": {
+        "recognition": "OCR",
+        "roi": [0, 120, 720, 1080],
+        "expected": [
+            "(?i)Tower",
+            "(?i)Climb"
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "timeout": 6000,
+        "next": [
+            "PQT_Tower_Challenge",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_Tower_Challenge": {
+        "recognition": "OCR",
+        "roi": [60, 680, 600, 480],
+        "expected": [
+            "(?i)Challenge",
+            "(?i)Sweep",
+            "(?i)Battle"
+        ],
+        "action": "Click",
+        "post_delay": 2500,
+        "max_hit": 3,
+        "timeout": 6000,
+        "next": [
+            "PQT_ConfirmButton",
+            "PQT_ReturnHome"
+        ]
+    }
+}

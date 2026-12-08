@@ -1,0 +1,26 @@
+# MaaFwApp Android build profile for MAPQT (Project QT — portrait 9:16)
+# Used by .github/workflows/android.yml (or locally via PI_PROFILE)
+
+assets: "${MAPQT_ANDROID_ASSETS:-../install}"
+
+include:
+  - interface.json
+  - locales/**
+  - resource/**
+  - LICENSE
+
+display:
+  foreground: true
+  presets:
+    - label: 720P
+      width: 720
+      height: 1280
+      dpi: 240
+    - label: 1080P
+      width: 1080
+      height: 1920
+      dpi: 320
+
+app:
+  id: mapqt
+  label: MAPQT

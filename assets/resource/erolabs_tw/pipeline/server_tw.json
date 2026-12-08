@@ -1,0 +1,200 @@
+{
+    "PQT_StartGame": {
+        "package": "com.emm.erolabs"
+    },
+    "PQT_StopGame": {
+        "package": "com.emm.erolabs"
+    },
+    "PQT_Lobby_Marker": {
+        "expected": [
+            "主頁",
+            "大廳",
+            "主線",
+            "戰鬥",
+            "冒險"
+        ]
+    },
+    "PQT_ReturnHome": {
+        "expected": [
+            "主頁",
+            "返回",
+            "回大廳"
+        ]
+    },
+    "PQT_DismissPopup": {
+        "expected": [
+            "關閉",
+            "跳過",
+            "略過",
+            "稍後",
+            "取消"
+        ]
+    },
+    "PQT_ConfirmButton": {
+        "expected": [
+            "確認",
+            "確定",
+            "領取",
+            "收取"
+        ]
+    },
+    "PQT_Reconnect": {
+        "expected": [
+            "重新連線",
+            "重連",
+            "重試"
+        ]
+    },
+    "PQT_Startup_TapToStart": {
+        "expected": [
+            "點擊開始",
+            "開始遊戲",
+            "進入遊戲",
+            "輕觸開始"
+        ]
+    },
+    "PQT_Startup_DailyCheckIn": {
+        "expected": [
+            "簽到",
+            "每日簽到",
+            "登入獎勵",
+            "領取"
+        ]
+    },
+    "PQT_Mail_Open": {
+        "expected": [
+            "信箱",
+            "郵件"
+        ]
+    },
+    "PQT_Mail_ClaimAll": {
+        "expected": [
+            "一鍵領取",
+            "全部領取",
+            "領取全部"
+        ]
+    },
+    "PQT_Quest_OpenDaily": {
+        "expected": [
+            "任務",
+            "每日任務",
+            "日常"
+        ]
+    },
+    "PQT_Quest_ClaimAll": {
+        "expected": [
+            "一鍵領取",
+            "全部領取",
+            "領取"
+        ]
+    },
+    "PQT_Quest_OpenWeekly": {
+        "expected": [
+            "每週",
+            "週任務",
+            "周常"
+        ]
+    },
+    "PQT_Quest_WeeklyClaimAll": {
+        "expected": [
+            "一鍵領取",
+            "全部領取",
+            "領取"
+        ]
+    },
+    "PQT_Shop_Open": {
+        "expected": [
+            "商店",
+            "商城",
+            "禮包"
+        ]
+    },
+    "PQT_Shop_ClaimFree": {
+        "expected": [
+            "免費",
+            "免費禮包"
+        ]
+    },
+    "PQT_Summon_Open": {
+        "expected": [
+            "召喚",
+            "招募",
+            "扭蛋"
+        ]
+    },
+    "PQT_Summon_TapFree": {
+        "expected": [
+            "免費"
+        ]
+    },
+    "PQT_Stage_SweepTap": {
+        "expected": [
+            "掃蕩",
+            "快速通關",
+            "快速掃蕩"
+        ]
+    },
+    "PQT_Stage_BattleStart": {
+        "expected": [
+            "戰鬥",
+            "出擊",
+            "開始戰鬥",
+            "挑戰"
+        ]
+    },
+    "PQT_Stage_EnableAuto": {
+        "expected": [
+            "自動",
+            "(?i)^Auto$"
+        ]
+    },
+    "PQT_Stage_Victory": {
+        "expected": [
+            "勝利",
+            "通關",
+            "繼續"
+        ]
+    },
+    "PQT_Arena_Open": {
+        "expected": [
+            "競技場",
+            "(?i)PvP"
+        ]
+    },
+    "PQT_Arena_Challenge": {
+        "expected": [
+            "挑戰",
+            "戰鬥"
+        ]
+    },
+    "PQT_Boss_Open": {
+        "expected": [
+            "(?i)Boss",
+            "世界王",
+            "首領",
+            "公會王"
+        ]
+    },
+    "PQT_Boss_Challenge": {
+        "expected": [
+            "挑戰",
+            "掃蕩",
+            "進攻",
+            "戰鬥"
+        ]
+    },
+    "PQT_Tower_Open": {
+        "expected": [
+            "高塔",
+            "爬塔",
+            "試煉之塔"
+        ]
+    },
+    "PQT_Tower_Challenge": {
+        "expected": [
+            "挑戰",
+            "掃蕩",
+            "戰鬥"
+        ]
+    }
+}

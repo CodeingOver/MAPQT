@@ -1,0 +1,75 @@
+{
+    "PQT_Lobby_Marker": {
+        "recognition": "OCR",
+        "roi": [0, 960, 720, 320],
+        "expected": [
+            "(?i)Home",
+            "(?i)Lobby",
+            "(?i)Campaign",
+            "(?i)Battle"
+        ],
+        "action": "DoNothing",
+        "timeout": 6000
+    },
+    "PQT_ReturnHome": {
+        "recognition": "OCR",
+        "roi": [0, 0, 720, 220],
+        "expected": [
+            "(?i)Home",
+            "(?i)Back",
+            "(?i)Return"
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "max_hit": 5,
+        "next": [
+            "PQT_Lobby_Marker",
+            "PQT_ReturnHome"
+        ],
+        "timeout": 4000
+    },
+    "PQT_DismissPopup": {
+        "recognition": "OCR",
+        "roi": [0, 0, 720, 1280],
+        "expected": [
+            "(?i)Close",
+            "(?i)Skip",
+            "(?i)Later",
+            "(?i)Cancel"
+        ],
+        "action": "Click",
+        "post_delay": 800,
+        "max_hit": 6,
+        "timeout": 4000
+    },
+    "PQT_ConfirmButton": {
+        "recognition": "OCR",
+        "roi": [60, 480, 600, 680],
+        "expected": [
+            "(?i)Confirm",
+            "(?i)Claim",
+            "(?i)Collect",
+            "(?i)^OK$"
+        ],
+        "action": "Click",
+        "post_delay": 800,
+        "timeout": 4000
+    },
+    "PQT_TapBlank": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [360, 1180, 20, 20],
+        "post_delay": 700
+    },
+    "PQT_Reconnect": {
+        "recognition": "OCR",
+        "roi": [80, 460, 560, 420],
+        "expected": [
+            "(?i)Reconnect",
+            "(?i)Retry"
+        ],
+        "action": "Click",
+        "post_delay": 2500,
+        "timeout": 4000
+    }
+}

@@ -1,0 +1,31 @@
+# Build & packaging outputs
+/install/
+/deps/
+/build/
+/debug/
+/assets/resource/base/model/ocr/
+
+# Android & signing artifacts (never commit keystores or APKs)
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+*.sha256
+local.properties
+.gradle/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.log

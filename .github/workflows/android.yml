@@ -1,0 +1,263 @@
+name: Android APK (Shizuku)
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+*"
+    paths:
+      - ".github/workflows/android.yml"
+      - "android/**"
+      - "assets/**"
+      - "tools/configure.py"
+      - "tools/install.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  MAAFW_TAG: v5.16.1
+  MAAFWAPP_REPO: Aliothmoon/MaaFwApp
+  MAAFWAPP_REF: 1736e50deef562dc7bc0addf7c232a64897b55ac
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-android:
+    name: Build Android APK (${{ matrix.abi }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        abi:
+          - arm64-v8a
+          - x86_64
+
+    steps:
+      - name: Checkout MAPQT
+        uses: actions/checkout@v4
+        with:
+          path: mapqt
+          submodules: recursive
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Prepare MAPQT resource payload
+        id: payload
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            VERSION="${GITHUB_REF#refs/tags/}"
+          else
+            VERSION="v0.0.0-ci.${GITHUB_RUN_NUMBER}-$(git -C mapqt rev-parse --short HEAD)"
+          fi
+          VERSION_CODE=$(python3 -c 'import re,sys; v,r=sys.argv[1],int(sys.argv[2]); m=re.match(r"^v?(\d+)\.(\d+)\.(\d+)(.*)$",v); print(int(m.group(1))*1000000+int(m.group(2))*10000+int(m.group(3))*100+(1 if m.group(4) else 50) if m and not v.startswith("v0.0.0-ci.") else max(100,r))' "${VERSION}" "${GITHUB_RUN_NUMBER}")
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "version_code=${VERSION_CODE}" >> "$GITHUB_OUTPUT"
+
+          (cd mapqt && python3 ./tools/install.py --resource-only "${VERSION}")
+
+          python3 -m pip install --no-input --quiet "maafw==${MAAFW_TAG#v}"
+          (cd mapqt && python3 ./tools/ci/check_resource.py ./install/resource/base/ ./install/resource/erolabs/)
+          (cd mapqt && python3 ./tools/ci/check_resource.py ./install/resource/base/ ./install/resource/erolabs_tw/)
+          (cd mapqt && python3 ./tools/ci/check_resource.py ./install/resource/base/ ./install/resource/nutaku/)
+
+          echo "assets_dir=$(realpath mapqt/install)" >> "$GITHUB_OUTPUT"
+          echo "profile_path=$(realpath mapqt/android/pi-profile.yaml)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout MaaFwApp Android host
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.MAAFWAPP_REPO }}
+          ref: ${{ env.MAAFWAPP_REF }}
+          path: maafwapp
+
+      - name: Apply MAPQT Vietnamese UI, Portrait Display & GitHub OTA patches
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 mapqt/android/patch_android_app.py maafwapp
+
+      - name: Download MaaFramework Android native libraries
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd maafwapp
+          python3 scripts/setup_maa_framework.py --tag "${MAAFW_TAG}" --abi "${{ matrix.abi }}"
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK components
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager \
+            "platforms;android-37.0" \
+            "build-tools;36.0.0" \
+            "cmake;3.22.1"
+
+      - name: Prepare APK signing keystore
+        id: signing
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          SECRET_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          SECRET_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          SECRET_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          KEYSTORE_FILE="${RUNNER_TEMP}/mapqt-release.p12"
+          if [[ -n "${ANDROID_KEYSTORE_BASE64}" ]]; then
+            printf '%s' "${ANDROID_KEYSTORE_BASE64}" | base64 --decode > "${KEYSTORE_FILE}"
+            echo "keystore_path=${KEYSTORE_FILE}" >> "$GITHUB_OUTPUT"
+            echo "keystore_password=${SECRET_KEYSTORE_PASSWORD}" >> "$GITHUB_OUTPUT"
+            echo "key_alias=${SECRET_KEY_ALIAS}" >> "$GITHUB_OUTPUT"
+            echo "key_password=${SECRET_KEY_PASSWORD}" >> "$GITHUB_OUTPUT"
+          else
+            # Fallback ephemeral keystore for forks without release secrets configured.
+            # Releases on CodeingOver/MAPQT use persistent Secrets so OTA upgrades install in-place.
+            keytool -genkeypair -v \
+              -keystore "${KEYSTORE_FILE}" \
+              -storetype PKCS12 \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -alias "mapqt-ci" \
+              -storepass "mapqt-ci-keystore" \
+              -keypass "mapqt-ci-keystore" \
+              -dname "CN=MAPQT CI, O=MAPQT, C=VN"
+            echo "keystore_path=${KEYSTORE_FILE}" >> "$GITHUB_OUTPUT"
+            echo "keystore_password=mapqt-ci-keystore" >> "$GITHUB_OUTPUT"
+            echo "key_alias=mapqt-ci" >> "$GITHUB_OUTPUT"
+            echo "key_password=mapqt-ci-keystore" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Android Release APK
+        shell: bash
+        working-directory: maafwapp
+        env:
+          PI_PROFILE: ${{ steps.payload.outputs.profile_path }}
+          MAPQT_ANDROID_ASSETS: ${{ steps.payload.outputs.assets_dir }}
+          BUILD_VERSION_NAME: ${{ steps.payload.outputs.version }}
+          BUILD_VERSION_CODE: ${{ steps.payload.outputs.version_code }}
+          KEYSTORE_PATH: ${{ steps.signing.outputs.keystore_path }}
+          KEYSTORE_PASSWORD: ${{ steps.signing.outputs.keystore_password }}
+          KEY_ALIAS: ${{ steps.signing.outputs.key_alias }}
+          KEY_PASSWORD: ${{ steps.signing.outputs.key_password }}
+        run: |
+          set -euo pipefail
+          cat <<EOF > local.properties
+          sdk.dir=${ANDROID_HOME}
+          build.releaseAbi=${{ matrix.abi }}
+          EOF
+          chmod +x gradlew
+          ./gradlew :app:assembleRelease --no-daemon
+
+      - name: Collect and verify APK
+        id: collect
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK_SRC=$(find maafwapp/app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' ! -name '*-unsigned.apk' | head -n 1)
+          if [[ -z "${APK_SRC}" ]]; then
+            echo "ERROR: Signed release APK not found!"
+            ls -la maafwapp/app/build/outputs/apk/release || true
+            exit 1
+          fi
+          OUT_DIR="${RUNNER_TEMP}/apk-out-${{ matrix.abi }}"
+          mkdir -p "${OUT_DIR}"
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            OUT_NAME="MAPQT-android-${{ matrix.abi }}-${{ steps.payload.outputs.version }}.apk"
+          else
+            OUT_NAME="MAPQT-android-${{ matrix.abi }}-latest.apk"
+          fi
+          cp "${APK_SRC}" "${OUT_DIR}/${OUT_NAME}"
+          (cd "${OUT_DIR}" && sha256sum "${OUT_NAME}" > "${OUT_NAME}.sha256")
+          ls -lh "${OUT_DIR}"
+          echo "out_dir=${OUT_DIR}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MAPQT-android-${{ matrix.abi }}
+          path: ${{ steps.collect.outputs.out_dir }}
+          if-no-files-found: error
+          retention-days: 30
+
+  release-android:
+    name: Publish Android APK to GitHub Releases
+    needs: build-android
+    runs-on: ubuntu-latest
+    if: ${{ github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') }}
+    steps:
+      - name: Download Android APK artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: MAPQT-android-*
+          path: release-assets
+          merge-multiple: true
+
+      - name: Determine release target
+        id: release_meta
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF#refs/tags/}"
+            IS_PRE=false
+            if [[ "${TAG}" =~ (alpha|beta|rc|dev|ci) ]]; then
+              IS_PRE=true
+            fi
+            NAME="MAPQT ${TAG}"
+          else
+            TAG="android-latest"
+            IS_PRE=true
+            NAME="MAPQT Android Latest (Shizuku / Portrait 720x1280)"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "name=${NAME}" >> "$GITHUB_OUTPUT"
+          echo "prerelease=${IS_PRE}" >> "$GITHUB_OUTPUT"
+          ls -lh release-assets
+
+      - name: Publish to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.release_meta.outputs.tag }}
+          name: ${{ steps.release_meta.outputs.name }}
+          prerelease: ${{ steps.release_meta.outputs.prerelease }}
+          make_latest: ${{ steps.release_meta.outputs.prerelease == 'false' && 'true' || 'false' }}
+          files: release-assets/*
+          body: |
+            ### MAPQT — Android APK (Shizuku / Root — Màn hình dọc `720×1280`)
+
+            - **Điện thoại Android thật:** tải và cài `MAPQT-android-arm64-v8a-*.apk`
+            - **Giả lập Android x86 trên PC:** tải và cài `MAPQT-android-x86_64-*.apk`
+            - *(File `.sha256` chỉ dùng để kiểm tra toàn vẹn checksum, không cần cài trên điện thoại.)*
+
+            **Hỗ trợ:**
+            - Server: **EROLABS (English)**, **EROLABS (繁體中文)**, **Nutaku (English)** (`com.emm.erolabs` / `com.ignite.qt` + tùy chọn dự phòng `com.emm.gs`).
+            - Giao diện 100% **Tiếng Việt** (`PP-OCRv6 small` đa ngôn ngữ).
+            - Cài **song song an toàn với MCCA** (`com.aliothmoon.maafw.mapqt`).
+            - **Cập nhật OTA 1 chạm trong app:** mở *Cài đặt → Cập nhật* (mặc định dùng **GitHub Releases**).
+            - **Khuyến nghị:** Khởi động **Shizuku** trước, cấp quyền cho MAPQT, dùng **Màn hình ảo 720P (`720×1280`)**.

@@ -1,0 +1,82 @@
+name: Check Resources & Locales
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+*"
+  pull_request:
+
+env:
+  MAAFW_TAG: v5.16.1
+
+jobs:
+  check:
+    name: Validate Pipelines, PI V2 & Android XML
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout MAPQT
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install maafw
+        run: python3 -m pip install --no-input --quiet "maafw==${MAAFW_TAG#v}"
+
+      - name: Package resource payload
+        run: python3 ./tools/install.py --resource-only v0.0.0-ci
+
+      - name: Validate resource bundles
+        run: |
+          set -euo pipefail
+          python3 ./tools/ci/check_resource.py ./install/resource/base/ ./install/resource/erolabs/
+          python3 ./tools/ci/check_resource.py ./install/resource/base/ ./install/resource/erolabs_tw/
+          python3 ./tools/ci/check_resource.py ./install/resource/base/ ./install/resource/nutaku/
+
+      - name: Validate interface.json, locale parity & Android strings XML
+        run: |
+          python3 -c '
+          import json, re, xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          iface = json.loads(Path("assets/interface.json").read_text(encoding="utf-8"))
+          assert iface.get("interface_version") == 2, "interface_version must be 2"
+          assert iface.get("github") == "https://github.com/CodeingOver/MAPQT"
+
+          used_keys = set()
+          def walk(obj):
+              if isinstance(obj, dict):
+                  for v in obj.values():
+                      walk(v)
+              elif isinstance(obj, list):
+                  for v in obj:
+                      walk(v)
+              elif isinstance(obj, str) and obj.startswith("$"):
+                  used_keys.add(obj[1:])
+          walk(iface)
+
+          locales = {}
+          for lang, rel in iface["languages"].items():
+              p = Path("assets") / rel
+              data = json.loads(p.read_text(encoding="utf-8"))
+              locales[lang] = set(data.keys())
+              missing = used_keys - locales[lang]
+              extra = locales[lang] - used_keys
+              assert not missing, f"{lang} missing keys: {sorted(missing)}"
+              assert not extra, f"{lang} extra keys: {sorted(extra)}"
+          print(f"Locale parity OK: {len(used_keys)} keys across {sorted(locales)}")
+
+          for res in iface["resource"]:
+              for rel in res["path"]:
+                  assert (Path("install") / rel).is_dir(), f"Missing resource dir: {rel}"
+
+          ET.parse("android/res/values-vi/strings.xml")
+          print("Android values-vi/strings.xml XML parse OK")
+          '

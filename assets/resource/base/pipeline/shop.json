@@ -1,0 +1,92 @@
+{
+    "PQT_Shop_Entry": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 500,
+        "next": [
+            "PQT_Shop_FreeGiftGate"
+        ]
+    },
+    "PQT_Shop_FreeGiftGate": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "PQT_Shop_Open",
+            "PQT_Shop_FreeSummonGate"
+        ]
+    },
+    "PQT_Shop_Open": {
+        "recognition": "OCR",
+        "roi": [0, 0, 720, 1280],
+        "expected": [
+            "(?i)Shop",
+            "(?i)Store",
+            "(?i)Bundle"
+        ],
+        "action": "Click",
+        "post_delay": 1200,
+        "timeout": 6000,
+        "next": [
+            "PQT_Shop_ClaimFree",
+            "PQT_Shop_FreeSummonGate"
+        ]
+    },
+    "PQT_Shop_ClaimFree": {
+        "recognition": "OCR",
+        "roi": [40, 200, 640, 960],
+        "expected": [
+            "(?i)^Free$",
+            "(?i)Free Pack",
+            "(?i)Free Gift"
+        ],
+        "action": "Click",
+        "post_delay": 1200,
+        "max_hit": 4,
+        "timeout": 5000,
+        "next": [
+            "PQT_ConfirmButton",
+            "PQT_Shop_ClaimFree",
+            "PQT_Shop_FreeSummonGate"
+        ]
+    },
+    "PQT_Shop_FreeSummonGate": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "PQT_Summon_Open",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_Summon_Open": {
+        "recognition": "OCR",
+        "roi": [0, 760, 720, 520],
+        "expected": [
+            "(?i)Summon",
+            "(?i)Recruit",
+            "(?i)Gacha"
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "timeout": 6000,
+        "next": [
+            "PQT_Summon_TapFree",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_Summon_TapFree": {
+        "recognition": "OCR",
+        "roi": [40, 600, 640, 580],
+        "expected": [
+            "(?i)Free"
+        ],
+        "action": "Click",
+        "post_delay": 2000,
+        "max_hit": 2,
+        "timeout": 5000,
+        "next": [
+            "PQT_ConfirmButton",
+            "PQT_DismissPopup",
+            "PQT_ReturnHome"
+        ]
+    }
+}
