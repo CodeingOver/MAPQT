@@ -3,7 +3,7 @@
     "name": "MAPQT",
     "label": "$app_name",
     "github": "https://github.com/CodeingOver/MAPQT",
-    "version": "v0.2.0",
+    "version": "v0.2.1",
     "license": "LICENSE",
     "description": "$app_desc",
     "languages": {
@@ -396,6 +396,8 @@
                                 "PQT_Startup_TapEnter",
                                 "PQT_Popup_Close_WithDontShow",
                                 "PQT_Startup_ClosePopup",
+                                "PQT_Startup_LoginBonusGet",
+                                "PQT_Startup_LoginBonusConfirm",
                                 "PQT_Reconnect",
                                 "PQT_Lobby_Marker",
                                 "PQT_Lobby_CityMarker"
@@ -405,6 +407,8 @@
                             "next": [
                                 "PQT_Popup_Close_WithDontShow",
                                 "PQT_Startup_ClosePopup",
+                                "PQT_Startup_LoginBonusGet",
+                                "PQT_Startup_LoginBonusConfirm",
                                 "PQT_Reconnect",
                                 "PQT_Lobby_Marker",
                                 "PQT_Lobby_CityMarker",
@@ -420,6 +424,8 @@
                             "next": [
                                 "PQT_Popup_Close_WithDontShow",
                                 "PQT_Startup_ClosePopup",
+                                "PQT_Startup_LoginBonusGet",
+                                "PQT_Startup_LoginBonusConfirm",
                                 "PQT_Reconnect",
                                 "PQT_Lobby_Marker",
                                 "PQT_Lobby_CityMarker"

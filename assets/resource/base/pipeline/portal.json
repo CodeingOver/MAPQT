@@ -66,7 +66,7 @@
             150,
             820,
             420,
-            520
+            0
         ],
         "expected": [
             "(?i)^Sweep$"
@@ -152,7 +152,7 @@
             340,
             1070,
             380,
-            270
+            0
         ],
         "expected": [
             "(?i)Material mission"
@@ -210,7 +210,7 @@
             150,
             820,
             420,
-            520
+            0
         ],
         "expected": [
             "(?i)^Sweep$"
@@ -220,7 +220,7 @@
         "timeout": 4000,
         "max_hit": 1,
         "next": [
-            "PQT_Popup_Close",
+            "PQT_Portal_CloseReward",
             "PQT_Popup_PurchaseGuard",
             "PQT_ConfirmButton",
             "PQT_Portal_Loop"
@@ -232,9 +232,31 @@
         "next": [
             "PQT_Portal_TapBuilding",
             "PQT_Portal_SelectType",
-            "PQT_Popup_Close",
+            "PQT_Portal_CloseReward",
             "PQT_TapMainTab",
+            "PQT_TapBackIcon",
             "PQT_TapBackButton"
+        ]
+    },
+    "PQT_Portal_CloseReward": {
+        "recognition": "OCR",
+        "roi": [
+            100,
+            800,
+            580,
+            0
+        ],
+        "expected": [
+            "(?i)^Close$"
+        ],
+        "order_by": "Vertical",
+        "action": "Click",
+        "post_delay": 1200,
+        "max_hit": 5,
+        "timeout": 4000,
+        "next": [
+            "PQT_Portal_CloseReward",
+            "PQT_Portal_Loop"
         ]
     }
 }

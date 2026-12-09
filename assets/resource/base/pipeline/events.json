@@ -127,27 +127,13 @@
         ]
     },
     "PQT_EventBattery_Entry": {
-        "recognition": "OCR",
-        "roi": [
-            260,
-            560,
-            200,
-            360
-        ],
-        "expected": [
-            "(?i)^EVENT$"
-        ],
-        "action": "Click",
-        "target_offset": [
-            0,
-            80,
-            0,
-            0
-        ],
-        "post_delay": 1800,
-        "timeout": 6000,
+        "recognition": "DirectHit",
+        "action": "DoNothing",
         "next": [
+            "PQT_EventBattery_TapEvent",
             "PQT_EventBattery_OpenBattery",
+            "PQT_EventBattery_Collect",
+            "PQT_EventBattery_CloseBeforeEntry",
             "PQT_ReturnHome"
         ]
     },
@@ -157,10 +143,10 @@
             20,
             1080,
             200,
-            260
+            0
         ],
         "expected": [
-            "^\\d+/\\d+$"
+            "^[1-9]\\d*/\\d+$"
         ],
         "action": "Click",
         "target_offset": [
@@ -193,6 +179,55 @@
         "max_hit": 1,
         "next": [
             "PQT_Popup_Close",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_EventBattery_CloseBeforeEntry": {
+        "recognition": "OCR",
+        "roi": [
+            100,
+            800,
+            580,
+            0
+        ],
+        "expected": [
+            "(?i)^Close$"
+        ],
+        "order_by": "Vertical",
+        "action": "Click",
+        "post_delay": 1500,
+        "max_hit": 5,
+        "timeout": 4000,
+        "next": [
+            "PQT_EventBattery_TapEvent",
+            "PQT_EventBattery_OpenBattery",
+            "PQT_EventBattery_Collect",
+            "PQT_EventBattery_CloseBeforeEntry",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_EventBattery_TapEvent": {
+        "recognition": "OCR",
+        "roi": [
+            260,
+            560,
+            200,
+            360
+        ],
+        "expected": [
+            "(?i)^EVENT$"
+        ],
+        "action": "Click",
+        "target_offset": [
+            0,
+            80,
+            0,
+            0
+        ],
+        "post_delay": 1800,
+        "timeout": 6000,
+        "next": [
+            "PQT_EventBattery_OpenBattery",
             "PQT_ReturnHome"
         ]
     }

@@ -216,6 +216,14 @@ def main() -> None:
         "TasksPreviewSection orientation-aware FullscreenPreview",
     )
 
+    # 10. Install multi-threaded (8-stream HTTP/1.1 Range) OkHttpUpdateDownloader
+    dl_src = mapqt_android / "overrides" / "OkHttpUpdateDownloader.kt"
+    dl_dst = maafwapp / "app" / "src" / "main" / "java" / "com" / "aliothmoon" / "maafw" / "update" / "OkHttpUpdateDownloader.kt"
+    if not dl_dst.is_file() or "class OkHttpUpdateDownloader" not in dl_dst.read_text(encoding="utf-8"):
+        raise RuntimeError(f"Expected upstream OkHttpUpdateDownloader.kt not found at {dl_dst}")
+    shutil.copy2(dl_src, dl_dst)
+    print(f"[ok]   Installed multi-stream downloader -> {dl_dst.relative_to(maafwapp)}")
+
     print("All MAPQT Android shell patches applied cleanly!")
 
 

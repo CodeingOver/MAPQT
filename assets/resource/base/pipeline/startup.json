@@ -14,6 +14,8 @@
         "next": [
             "PQT_Startup_TapEnter",
             "PQT_Startup_ClosePopup",
+            "PQT_Startup_LoginBonusGet",
+            "PQT_Startup_LoginBonusConfirm",
             "PQT_Reconnect",
             "PQT_Lobby_Marker",
             "PQT_Lobby_CityMarker"
@@ -39,6 +41,8 @@
         "timeout": 45000,
         "next": [
             "PQT_Startup_ClosePopup",
+            "PQT_Startup_LoginBonusGet",
+            "PQT_Startup_LoginBonusConfirm",
             "PQT_Reconnect",
             "PQT_Lobby_Marker",
             "PQT_Lobby_CityMarker",
@@ -48,20 +52,23 @@
     "PQT_Startup_ClosePopup": {
         "recognition": "OCR",
         "roi": [
-            180,
+            100,
             800,
-            360,
+            580,
             0
         ],
         "expected": [
             "(?i)^Close$"
         ],
+        "order_by": "Vertical",
         "action": "Click",
         "post_delay": 1500,
         "max_hit": 10,
         "timeout": 15000,
         "next": [
             "PQT_Startup_ClosePopup",
+            "PQT_Startup_LoginBonusGet",
+            "PQT_Startup_LoginBonusConfirm",
             "PQT_Reconnect",
             "PQT_Lobby_Marker",
             "PQT_Lobby_CityMarker"
@@ -118,7 +125,77 @@
         "max_hit": 6,
         "timeout": 6000,
         "next": [
-            "PQT_Popup_Close",
+            "PQT_DailyCheckIn_CloseObtained",
+            "PQT_Popup_PurchaseGuard",
+            "PQT_ConfirmButton",
+            "PQT_DailyCheckIn_Claim",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_Startup_LoginBonusGet": {
+        "recognition": "OCR",
+        "roi": [
+            20,
+            240,
+            680,
+            900
+        ],
+        "expected": [
+            "(?i)^GET!+$"
+        ],
+        "action": "Click",
+        "post_delay": 1200,
+        "max_hit": 3,
+        "timeout": 4000,
+        "next": [
+            "PQT_Startup_ClosePopup",
+            "PQT_Startup_LoginBonusConfirm",
+            "PQT_Reconnect",
+            "PQT_Lobby_Marker",
+            "PQT_Lobby_CityMarker"
+        ]
+    },
+    "PQT_Startup_LoginBonusConfirm": {
+        "recognition": "OCR",
+        "roi": [
+            220,
+            1080,
+            280,
+            0
+        ],
+        "expected": [
+            "(?i)^Confirm$"
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "max_hit": 3,
+        "timeout": 4000,
+        "next": [
+            "PQT_Startup_ClosePopup",
+            "PQT_Startup_LoginBonusGet",
+            "PQT_Reconnect",
+            "PQT_Lobby_Marker",
+            "PQT_Lobby_CityMarker"
+        ]
+    },
+    "PQT_DailyCheckIn_CloseObtained": {
+        "recognition": "OCR",
+        "roi": [
+            100,
+            800,
+            580,
+            0
+        ],
+        "expected": [
+            "(?i)^Close$"
+        ],
+        "order_by": "Vertical",
+        "action": "Click",
+        "post_delay": 1200,
+        "max_hit": 5,
+        "timeout": 4000,
+        "next": [
+            "PQT_DailyCheckIn_CloseObtained",
             "PQT_Popup_PurchaseGuard",
             "PQT_ConfirmButton",
             "PQT_DailyCheckIn_Claim",

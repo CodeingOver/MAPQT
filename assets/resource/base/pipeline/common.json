@@ -2,18 +2,23 @@
     "PQT_Popup_Close": {
         "recognition": "OCR",
         "roi": [
-            180,
+            100,
             800,
-            360,
+            580,
             0
         ],
         "expected": [
             "(?i)^Close$"
         ],
+        "order_by": "Vertical",
         "action": "Click",
         "post_delay": 1200,
         "max_hit": 10,
-        "timeout": 4000
+        "timeout": 4000,
+        "next": [
+            "PQT_Popup_Close",
+            "PQT_ReturnHome"
+        ]
     },
     "PQT_Popup_Close_WithDontShow": {
         "recognition": "OCR",
@@ -78,6 +83,7 @@
             "PQT_Lobby_Marker",
             "PQT_Lobby_CityMarker",
             "PQT_TapMainTab",
+            "PQT_TapBackIcon",
             "PQT_TapBackButton"
         ]
     },
@@ -128,7 +134,9 @@
         "next": [
             "PQT_Popup_Close",
             "PQT_Lobby_Marker",
+            "PQT_Lobby_CityMarker",
             "PQT_TapMainTab",
+            "PQT_TapBackIcon",
             "PQT_TapBackButton"
         ]
     },
@@ -226,5 +234,30 @@
         "action": "Click",
         "post_delay": 800,
         "timeout": 3000
+    },
+    "PQT_TapBackIcon": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "back_arrow.png"
+        ],
+        "roi": [
+            0,
+            1040,
+            140,
+            0
+        ],
+        "threshold": 0.75,
+        "action": "Click",
+        "post_delay": 1200,
+        "max_hit": 5,
+        "timeout": 4000,
+        "next": [
+            "PQT_Popup_PurchaseGuard",
+            "PQT_Popup_Close",
+            "PQT_Lobby_Marker",
+            "PQT_Lobby_CityMarker",
+            "PQT_TapMainTab",
+            "PQT_TapBackIcon"
+        ]
     }
 }

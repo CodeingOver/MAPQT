@@ -476,5 +476,42 @@
             "掃蕩",
             "(?i)^Sweep$"
         ]
+    },
+    "PQT_Startup_LoginBonusConfirm": {
+        "expected": [
+            "確認",
+            "確定",
+            "(?i)^Confirm$"
+        ]
+    },
+    "PQT_DailyCheckIn_CloseObtained": {
+        "expected": [
+            "關閉",
+            "(?i)^Close$"
+        ]
+    },
+    "PQT_Portal_CloseReward": {
+        "expected": [
+            "關閉",
+            "(?i)^Close$"
+        ]
+    },
+    "PQT_EventBattery_CloseBeforeEntry": {
+        "expected": [
+            "關閉",
+            "(?i)^Close$"
+        ]
+    },
+    "PQT_EventBattery_TapEvent": {
+        "expected": [
+            "活動",
+            "(?i)^EVENT$"
+        ]
+    },
+    "PQT_EventBattery_Collect": {
+        "expected": [
+            "領取",
+            "(?i)^Collect$"
+        ]
     }
 }
