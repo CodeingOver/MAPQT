@@ -3,7 +3,7 @@
     "name": "MAPQT",
     "label": "$app_name",
     "github": "https://github.com/CodeingOver/MAPQT",
-    "version": "v0.1.1",
+    "version": "v0.2.0",
     "license": "LICENSE",
     "description": "$app_desc",
     "languages": {

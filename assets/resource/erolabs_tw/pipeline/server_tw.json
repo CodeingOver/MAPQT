@@ -231,25 +231,10 @@
             "(?i)^Auto$"
         ]
     },
-    "PQT_Explore_TapOCR": {
-        "expected": [
-            "探索",
-            "派遣",
-            "(?i)EXPLORE"
-        ]
-    },
-    "PQT_Explore_TapBuilding": {
-        "expected": [
-            "信箱",
-            "成就",
-            "(?i)MailBox",
-            "(?i)Achievements"
-        ]
-    },
     "PQT_Explore_ClaimDone": {
         "expected": [
-            "領取",
-            "完成"
+            "成功",
+            "(?i)Success\\?"
         ]
     },
     "PQT_Explore_AutoSelect": {
@@ -261,9 +246,8 @@
     },
     "PQT_Explore_Start": {
         "expected": [
-            "開始",
-            "確認",
-            "派遣"
+            "探索",
+            "(?i)^Explore$"
         ]
     },
     "PQT_Arena_Entry": {

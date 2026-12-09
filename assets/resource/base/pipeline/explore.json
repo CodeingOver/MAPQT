@@ -3,56 +3,23 @@
         "recognition": "DirectHit",
         "action": "DoNothing",
         "next": [
-            "PQT_Explore_TapOCR",
             "PQT_Explore_TapBuilding"
         ]
     },
-    "PQT_Explore_TapOCR": {
-        "recognition": "OCR",
-        "roi": [
-            440,
-            440,
-            200,
-            100
-        ],
-        "expected": [
-            "(?i)EXPLORE"
-        ],
-        "action": "Click",
-        "target_offset": [
-            0,
-            95,
-            0,
-            0
-        ],
-        "post_delay": 1500,
-        "timeout": 2000,
-        "next": [
-            "PQT_Explore_ClaimDone",
-            "PQT_Explore_SelectMission",
-            "PQT_ReturnHome"
-        ]
-    },
     "PQT_Explore_TapBuilding": {
-        "recognition": "OCR",
+        "recognition": "TemplateMatch",
+        "template": [
+            "explore_windmill.png"
+        ],
         "roi": [
-            570,
+            380,
+            440,
             340,
-            150,
-            180
+            560
         ],
-        "expected": [
-            "(?i)MailBox",
-            "(?i)Achievements"
-        ],
+        "threshold": 0.7,
         "action": "Click",
-        "target": [
-            495,
-            555,
-            80,
-            90
-        ],
-        "post_delay": 1500,
+        "post_delay": 1800,
         "timeout": 4000,
         "next": [
             "PQT_Explore_ClaimDone",
@@ -63,18 +30,16 @@
     "PQT_Explore_ClaimDone": {
         "recognition": "OCR",
         "roi": [
-            40,
-            180,
-            640,
-            980
+            350,
+            300,
+            370,
+            760
         ],
         "expected": [
-            "(?i)Claim",
-            "(?i)Complete",
-            "(?i)Finish"
+            "(?i)Success\\?"
         ],
         "action": "Click",
-        "post_delay": 1200,
+        "post_delay": 1500,
         "max_hit": 6,
         "timeout": 4000,
         "next": [
@@ -88,26 +53,24 @@
     "PQT_Explore_SelectMission": {
         "recognition": "OCR",
         "roi": [
-            40,
-            180,
-            640,
-            980
+            150,
+            600,
+            200,
+            600
         ],
         "expected": [
-            "(?i)Explore",
-            "(?i)Dispatch",
-            "(?i)Select",
-            "(?i)^Go$"
+            "(?i)\\d+\\s*Hr"
         ],
         "action": "Click",
-        "post_delay": 1000,
+        "post_delay": 1200,
         "max_hit": 6,
         "timeout": 4000,
         "next": [
             "PQT_Explore_AutoSelect",
             "PQT_Explore_Start",
             "PQT_ReturnHome"
-        ]
+        ],
+        "order_by": "Vertical"
     },
     "PQT_Explore_AutoSelect": {
         "recognition": "OCR",
@@ -122,7 +85,7 @@
             "(?i)Quick.?Select"
         ],
         "action": "Click",
-        "post_delay": 800,
+        "post_delay": 1000,
         "timeout": 4000,
         "next": [
             "PQT_Explore_Start",
@@ -132,20 +95,20 @@
     "PQT_Explore_Start": {
         "recognition": "OCR",
         "roi": [
-            80,
-            740,
-            560,
-            440
+            150,
+            1050,
+            420,
+            0
         ],
         "expected": [
-            "(?i)^Start$",
-            "(?i)Confirm",
-            "(?i)Dispatch"
+            "(?i)^Explore$"
         ],
         "action": "Click",
-        "post_delay": 1200,
+        "post_delay": 1800,
         "timeout": 4000,
         "next": [
+            "PQT_Popup_PurchaseGuard",
+            "PQT_ConfirmButton",
             "PQT_Explore_SelectMission",
             "PQT_ReturnHome"
         ]
