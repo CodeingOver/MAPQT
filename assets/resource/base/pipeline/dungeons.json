@@ -1,7 +1,12 @@
 {
     "PQT_Dungeons_Entry": {
         "recognition": "OCR",
-        "roi": [0, 120, 720, 1080],
+        "roi": [
+            0,
+            120,
+            720,
+            1080
+        ],
         "expected": [
             "(?i)Dungeons?",
             "(?i)Abyss"
@@ -16,7 +21,12 @@
     },
     "PQT_Dungeons_SelectBranch": {
         "recognition": "OCR",
-        "roi": [0, 120, 720, 1080],
+        "roi": [
+            0,
+            120,
+            720,
+            1080
+        ],
         "expected": [
             "(?i)Eye of the Abyss",
             "(?i)Abyss"
@@ -31,7 +41,12 @@
     },
     "PQT_Dungeons_Fight": {
         "recognition": "OCR",
-        "roi": [60, 680, 600, 480],
+        "roi": [
+            60,
+            680,
+            600,
+            480
+        ],
         "expected": [
             "(?i)Challenge",
             "(?i)Battle",
@@ -49,7 +64,12 @@
     },
     "PQT_Dungeons_Result": {
         "recognition": "OCR",
-        "roi": [40, 180, 640, 980],
+        "roi": [
+            40,
+            180,
+            640,
+            980
+        ],
         "expected": [
             "(?i)Victory",
             "(?i)Defeat",

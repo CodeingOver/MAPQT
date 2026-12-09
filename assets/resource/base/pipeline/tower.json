@@ -9,12 +9,22 @@
     },
     "PQT_Tower_TapOCR": {
         "recognition": "OCR",
-        "roi": [230, 380, 260, 130],
+        "roi": [
+            230,
+            380,
+            260,
+            130
+        ],
         "expected": [
             "(?i)^TOWER$"
         ],
         "action": "Click",
-        "target_offset": [0, 110, 0, 0],
+        "target_offset": [
+            0,
+            110,
+            0,
+            0
+        ],
         "post_delay": 1500,
         "timeout": 2000,
         "next": [
@@ -24,13 +34,23 @@
     },
     "PQT_Tower_TapBuilding": {
         "recognition": "OCR",
-        "roi": [570, 340, 150, 180],
+        "roi": [
+            570,
+            340,
+            150,
+            180
+        ],
         "expected": [
             "(?i)MailBox",
             "(?i)Achievements"
         ],
         "action": "Click",
-        "target": [310, 505, 100, 85],
+        "target": [
+            310,
+            505,
+            100,
+            85
+        ],
         "post_delay": 1500,
         "timeout": 4000,
         "next": [
@@ -50,7 +70,12 @@
     },
     "PQT_Tower_Reset": {
         "recognition": "OCR",
-        "roi": [0, 0, 320, 280],
+        "roi": [
+            0,
+            0,
+            320,
+            280
+        ],
         "expected": [
             "(?i)^Reset$"
         ],
@@ -59,6 +84,7 @@
         "max_hit": 1,
         "timeout": 3000,
         "next": [
+            "PQT_Popup_PurchaseGuard",
             "PQT_ConfirmButton",
             "PQT_Tower_Difficulty",
             "PQT_Tower_Fight"
@@ -66,7 +92,12 @@
     },
     "PQT_Tower_Difficulty": {
         "recognition": "OCR",
-        "roi": [60, 300, 600, 620],
+        "roi": [
+            60,
+            300,
+            600,
+            620
+        ],
         "expected": [
             "(?i)^Normal$"
         ],
@@ -81,7 +112,12 @@
     },
     "PQT_Tower_Fight": {
         "recognition": "OCR",
-        "roi": [60, 680, 600, 480],
+        "roi": [
+            60,
+            680,
+            600,
+            480
+        ],
         "expected": [
             "(?i)Challenge",
             "(?i)Battle",
@@ -94,6 +130,7 @@
         "timeout": 6000,
         "next": [
             "PQT_Tower_CardFlip",
+            "PQT_Popup_PurchaseGuard",
             "PQT_ConfirmButton",
             "PQT_Tower_Fight",
             "PQT_ReturnHome"
@@ -101,17 +138,28 @@
     },
     "PQT_Tower_CardFlip": {
         "recognition": "OCR",
-        "roi": [60, 200, 600, 860],
+        "roi": [
+            60,
+            200,
+            600,
+            860
+        ],
         "expected": [
             "(?i)Select.*Card",
             "(?i)Pick.*Card",
             "(?i)Flip"
         ],
         "action": "Click",
-        "target": [210, 560, 80, 80],
+        "target": [
+            210,
+            560,
+            80,
+            80
+        ],
         "post_delay": 1500,
         "timeout": 4000,
         "next": [
+            "PQT_Popup_PurchaseGuard",
             "PQT_ConfirmButton",
             "PQT_Tower_Fight",
             "PQT_ReturnHome"

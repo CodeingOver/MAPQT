@@ -35,9 +35,7 @@
             760
         ],
         "expected": [
-            "(?i)^ENERGY$",
-            "(?i)^COINS?$",
-            "(?i)^GIFT$"
+            "(?i)Daily Chances: ?[1-9]"
         ],
         "action": "Click",
         "post_delay": 1200,
@@ -45,36 +43,41 @@
         "next": [
             "PQT_Portal_Dispatch",
             "PQT_ReturnHome"
-        ]
+        ],
+        "target_offset": [
+            0,
+            -115,
+            0,
+            0
+        ],
+        "order_by": "Vertical"
     },
     "PQT_Portal_Dispatch": {
         "recognition": "DirectHit",
         "action": "DoNothing",
         "next": [
-            "PQT_Portal_Sweep",
+            "PQT_Portal_PickStage",
             "PQT_ReturnHome"
         ]
     },
     "PQT_Portal_Sweep": {
         "recognition": "OCR",
         "roi": [
-            40,
-            620,
-            640,
-            560
+            150,
+            820,
+            420,
+            520
         ],
         "expected": [
-            "(?i)Sweep",
-            "(?i)Raid",
-            "(?i)Quick Clear"
+            "(?i)^Sweep$"
         ],
         "action": "Click",
-        "post_delay": 1500,
-        "max_hit": 3,
+        "post_delay": 1200,
+        "max_hit": 1,
         "timeout": 6000,
         "next": [
-            "PQT_ConfirmButton",
-            "PQT_Portal_Sweep",
+            "PQT_Portal_Max",
+            "PQT_Portal_SweepConfirm",
             "PQT_ReturnHome"
         ]
     },
@@ -105,10 +108,10 @@
     "PQT_Portal_Auto": {
         "recognition": "OCR",
         "roi": [
-            0,
-            0,
-            720,
-            320
+            150,
+            1100,
+            420,
+            0
         ],
         "expected": [
             "(?i)^Auto$"
@@ -128,13 +131,12 @@
             60,
             180,
             600,
-            960
+            0
         ],
         "expected": [
-            "(?i)Victory",
-            "(?i)Win",
-            "(?i)Clear",
-            "(?i)Continue"
+            "(?i)^Confirm$",
+            "(?i)Continue",
+            "(?i)Victory"
         ],
         "action": "Click",
         "post_delay": 2000,
@@ -161,6 +163,78 @@
         "next": [
             "PQT_Portal_SelectType",
             "PQT_ReturnHome"
+        ]
+    },
+    "PQT_Portal_PickStage": {
+        "recognition": "OCR",
+        "roi": [
+            150,
+            500,
+            400,
+            640
+        ],
+        "expected": [
+            "(?i)Mission ?[\\(\\[]\\d+"
+        ],
+        "order_by": "Vertical",
+        "action": "Click",
+        "post_delay": 1200,
+        "timeout": 5000,
+        "next": [
+            "PQT_Portal_Sweep",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_Portal_Max": {
+        "recognition": "OCR",
+        "roi": [
+            560,
+            550,
+            160,
+            260
+        ],
+        "expected": [
+            "(?i)^Max$"
+        ],
+        "action": "Click",
+        "post_delay": 600,
+        "timeout": 3000,
+        "next": [
+            "PQT_Portal_SweepConfirm",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_Portal_SweepConfirm": {
+        "recognition": "OCR",
+        "roi": [
+            150,
+            820,
+            420,
+            520
+        ],
+        "expected": [
+            "(?i)^Sweep$"
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "timeout": 4000,
+        "max_hit": 1,
+        "next": [
+            "PQT_Popup_Close",
+            "PQT_Popup_PurchaseGuard",
+            "PQT_ConfirmButton",
+            "PQT_Portal_Loop"
+        ]
+    },
+    "PQT_Portal_Loop": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "PQT_Portal_TapBuilding",
+            "PQT_Portal_SelectType",
+            "PQT_Popup_Close",
+            "PQT_TapMainTab",
+            "PQT_TapBackButton"
         ]
     }
 }

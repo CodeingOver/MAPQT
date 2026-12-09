@@ -1,7 +1,12 @@
 {
     "PQT_Invasion_Entry": {
         "recognition": "OCR",
-        "roi": [0, 120, 720, 1080],
+        "roi": [
+            0,
+            120,
+            720,
+            1080
+        ],
         "expected": [
             "(?i)Invasion"
         ],
@@ -15,7 +20,12 @@
     },
     "PQT_Invasion_Fight": {
         "recognition": "OCR",
-        "roi": [60, 680, 600, 480],
+        "roi": [
+            60,
+            680,
+            600,
+            480
+        ],
         "expected": [
             "(?i)Challenge",
             "(?i)Attack",
@@ -34,7 +44,12 @@
     },
     "PQT_Invasion_Auto": {
         "recognition": "OCR",
-        "roi": [0, 0, 720, 320],
+        "roi": [
+            0,
+            0,
+            720,
+            320
+        ],
         "expected": [
             "(?i)^Auto$"
         ],
@@ -49,7 +64,12 @@
     },
     "PQT_Invasion_Result": {
         "recognition": "OCR",
-        "roi": [40, 180, 640, 980],
+        "roi": [
+            40,
+            180,
+            640,
+            980
+        ],
         "expected": [
             "(?i)Victory",
             "(?i)Damage",

@@ -1,12 +1,22 @@
 {
     "PQT_ShopFreeGift_Entry": {
         "recognition": "OCR",
-        "roi": [505, 1180, 110, 0],
+        "roi": [
+            505,
+            1180,
+            110,
+            0
+        ],
         "expected": [
             "(?i)^Shop$"
         ],
         "action": "Click",
-        "target_offset": [0, -30, 0, 0],
+        "target_offset": [
+            0,
+            -30,
+            0,
+            0
+        ],
         "post_delay": 1500,
         "timeout": 6000,
         "next": [
@@ -16,7 +26,12 @@
     },
     "PQT_Shop_ClaimFree": {
         "recognition": "OCR",
-        "roi": [40, 200, 640, 960],
+        "roi": [
+            40,
+            200,
+            640,
+            960
+        ],
         "expected": [
             "(?i)^Free$",
             "(?i)Free Pack",
@@ -27,6 +42,7 @@
         "max_hit": 4,
         "timeout": 5000,
         "next": [
+            "PQT_Popup_PurchaseGuard",
             "PQT_ConfirmButton",
             "PQT_Shop_ClaimFree",
             "PQT_ReturnHome"
@@ -34,12 +50,22 @@
     },
     "PQT_FreeSummon_Entry": {
         "recognition": "OCR",
-        "roi": [390, 1180, 130, 0],
+        "roi": [
+            390,
+            1180,
+            130,
+            0
+        ],
         "expected": [
             "(?i)^Summon$"
         ],
         "action": "Click",
-        "target_offset": [0, -30, 0, 0],
+        "target_offset": [
+            0,
+            -30,
+            0,
+            0
+        ],
         "post_delay": 1500,
         "timeout": 6000,
         "next": [
@@ -49,7 +75,12 @@
     },
     "PQT_Summon_TapFree": {
         "recognition": "OCR",
-        "roi": [40, 600, 640, 580],
+        "roi": [
+            40,
+            600,
+            640,
+            580
+        ],
         "expected": [
             "(?i)^Free$"
         ],
@@ -58,6 +89,7 @@
         "max_hit": 3,
         "timeout": 5000,
         "next": [
+            "PQT_Popup_PurchaseGuard",
             "PQT_ConfirmButton",
             "PQT_DismissPopup",
             "PQT_ReturnHome"

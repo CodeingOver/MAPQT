@@ -3,7 +3,7 @@
         "recognition": "OCR",
         "roi": [
             180,
-            900,
+            800,
             360,
             0
         ],
@@ -73,6 +73,7 @@
         "recognition": "DirectHit",
         "action": "DoNothing",
         "next": [
+            "PQT_Popup_PurchaseGuard",
             "PQT_Popup_Close",
             "PQT_Lobby_Marker",
             "PQT_Lobby_CityMarker",
@@ -156,7 +157,7 @@
             60,
             480,
             600,
-            680
+            0
         ],
         "expected": [
             "(?i)Confirm",
@@ -194,5 +195,36 @@
         "action": "Click",
         "post_delay": 2500,
         "timeout": 4000
+    },
+    "PQT_Popup_PurchaseGuard": {
+        "recognition": "OCR",
+        "roi": [
+            100,
+            300,
+            520,
+            480
+        ],
+        "expected": [
+            "(?i)^Purchase"
+        ],
+        "action": "DoNothing",
+        "next": [
+            "PQT_Popup_PurchaseCancel"
+        ]
+    },
+    "PQT_Popup_PurchaseCancel": {
+        "recognition": "OCR",
+        "roi": [
+            100,
+            700,
+            300,
+            0
+        ],
+        "expected": [
+            "(?i)^Cancel$"
+        ],
+        "action": "Click",
+        "post_delay": 800,
+        "timeout": 3000
     }
 }

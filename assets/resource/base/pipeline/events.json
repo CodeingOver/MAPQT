@@ -1,7 +1,12 @@
 {
     "PQT_FactionWar_Entry": {
         "recognition": "OCR",
-        "roi": [0, 120, 720, 1080],
+        "roi": [
+            0,
+            120,
+            720,
+            1080
+        ],
         "expected": [
             "(?i)Faction\\s*War"
         ],
@@ -15,7 +20,12 @@
     },
     "PQT_FactionWar_Sweep": {
         "recognition": "OCR",
-        "roi": [40, 620, 640, 560],
+        "roi": [
+            40,
+            620,
+            640,
+            560
+        ],
         "expected": [
             "(?i)Sweep",
             "(?i)Battle",
@@ -26,6 +36,7 @@
         "max_hit": 3,
         "timeout": 6000,
         "next": [
+            "PQT_Popup_PurchaseGuard",
             "PQT_ConfirmButton",
             "PQT_FactionWar_Sweep",
             "PQT_ReturnHome"
@@ -33,7 +44,12 @@
     },
     "PQT_MonthlyCarnival_Entry": {
         "recognition": "OCR",
-        "roi": [0, 100, 720, 1020],
+        "roi": [
+            0,
+            100,
+            720,
+            1020
+        ],
         "expected": [
             "(?i)Carnival"
         ],
@@ -47,7 +63,12 @@
     },
     "PQT_MonthlyCarnival_Claim": {
         "recognition": "OCR",
-        "roi": [40, 200, 640, 960],
+        "roi": [
+            40,
+            200,
+            640,
+            960
+        ],
         "expected": [
             "(?i)Claim All",
             "(?i)Claim",
@@ -58,6 +79,7 @@
         "max_hit": 8,
         "timeout": 5000,
         "next": [
+            "PQT_Popup_PurchaseGuard",
             "PQT_ConfirmButton",
             "PQT_MonthlyCarnival_Claim",
             "PQT_ReturnHome"
@@ -65,7 +87,12 @@
     },
     "PQT_TreasureHunt_Entry": {
         "recognition": "OCR",
-        "roi": [0, 100, 720, 760],
+        "roi": [
+            0,
+            100,
+            720,
+            760
+        ],
         "expected": [
             "(?i)Treasure\\s*Hunt"
         ],
@@ -79,7 +106,12 @@
     },
     "PQT_TreasureHunt_AutoDraw": {
         "recognition": "OCR",
-        "roi": [40, 680, 640, 480],
+        "roi": [
+            40,
+            680,
+            640,
+            480
+        ],
         "expected": [
             "(?i)Auto\\s*Draw",
             "(?i)Claim"
@@ -89,6 +121,7 @@
         "max_hit": 3,
         "timeout": 6000,
         "next": [
+            "PQT_Popup_PurchaseGuard",
             "PQT_ConfirmButton",
             "PQT_ReturnHome"
         ]

@@ -97,14 +97,6 @@
             "(?i)^Bonus$"
         ]
     },
-    "PQT_DailyCheckIn_Claim": {
-        "expected": [
-            "簽到",
-            "每日簽到",
-            "領取",
-            "收取"
-        ]
-    },
     "PQT_Mail_Entry": {
         "expected": [
             "信箱",
@@ -113,26 +105,11 @@
             "(?i)MailBox"
         ]
     },
-    "PQT_Mail_ClaimAll": {
-        "expected": [
-            "一鍵領取",
-            "全部領取",
-            "領取全部"
-        ]
-    },
     "PQT_Friends_Entry": {
         "expected": [
             "好友",
             "朋友",
             "(?i)^Friends?$"
-        ]
-    },
-    "PQT_Friends_SendReceive": {
-        "expected": [
-            "一鍵領取",
-            "一鍵贈送",
-            "全部領取",
-            "全部贈送"
         ]
     },
     "PQT_DailyQuest_Entry": {
@@ -237,7 +214,7 @@
     "PQT_Portal_Sweep": {
         "expected": [
             "掃蕩",
-            "快速通關"
+            "(?i)^Sweep$"
         ]
     },
     "PQT_Portal_BattleStart": {
@@ -252,13 +229,6 @@
         "expected": [
             "自動",
             "(?i)^Auto$"
-        ]
-    },
-    "PQT_Portal_Victory": {
-        "expected": [
-            "勝利",
-            "通關",
-            "繼續"
         ]
     },
     "PQT_Explore_TapOCR": {
@@ -497,6 +467,30 @@
     "PQT_Arena_NoAttempts": {
         "expected": [
             "^0/\\d$"
+        ]
+    },
+    "PQT_Popup_PurchaseGuard": {
+        "expected": [
+            "購買",
+            "(?i)^Purchase"
+        ]
+    },
+    "PQT_Popup_PurchaseCancel": {
+        "expected": [
+            "取消",
+            "(?i)^Cancel$"
+        ]
+    },
+    "PQT_Portal_Max": {
+        "expected": [
+            "最大",
+            "(?i)^Max$"
+        ]
+    },
+    "PQT_Portal_SweepConfirm": {
+        "expected": [
+            "掃蕩",
+            "(?i)^Sweep$"
         ]
     }
 }

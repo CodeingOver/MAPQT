@@ -42,6 +42,7 @@
         "max_hit": 2,
         "timeout": 5000,
         "next": [
+            "PQT_Popup_PurchaseGuard",
             "PQT_ConfirmButton",
             "PQT_WeeklyQuest_ClaimOne",
             "PQT_ReturnHome"
@@ -109,6 +110,7 @@
         "max_hit": 2,
         "timeout": 5000,
         "next": [
+            "PQT_Popup_PurchaseGuard",
             "PQT_ConfirmButton",
             "PQT_WeeklyQuest_ClaimOne",
             "PQT_ReturnHome"
@@ -130,6 +132,7 @@
         "max_hit": 8,
         "timeout": 4000,
         "next": [
+            "PQT_Popup_PurchaseGuard",
             "PQT_ConfirmButton",
             "PQT_DailyQuest_ClaimOne",
             "PQT_ReturnHome"
@@ -151,6 +154,7 @@
         "max_hit": 8,
         "timeout": 4000,
         "next": [
+            "PQT_Popup_PurchaseGuard",
             "PQT_ConfirmButton",
             "PQT_WeeklyQuest_ClaimOne",
             "PQT_ReturnHome"

@@ -510,12 +510,7 @@
                     "pipeline_override": {
                         "PQT_Portal_SelectType": {
                             "expected": [
-                                "(?i)^ENERGY$",
-                                "(?i)^COINS?$",
-                                "(?i)^GIFT$",
-                                "能量",
-                                "金幣",
-                                "禮物"
+                                "(?i)Daily Chances: ?[1-9]"
                             ]
                         }
                     }
@@ -528,6 +523,12 @@
                             "expected": [
                                 "(?i)^ENERGY$",
                                 "能量"
+                            ],
+                            "target_offset": [
+                                0,
+                                0,
+                                0,
+                                0
                             ]
                         }
                     }
@@ -540,6 +541,12 @@
                             "expected": [
                                 "(?i)^COINS?$",
                                 "金幣"
+                            ],
+                            "target_offset": [
+                                0,
+                                0,
+                                0,
+                                0
                             ]
                         }
                     }
@@ -552,6 +559,12 @@
                             "expected": [
                                 "(?i)^GIFT$",
                                 "禮物"
+                            ],
+                            "target_offset": [
+                                0,
+                                0,
+                                0,
+                                0
                             ]
                         }
                     }
@@ -604,7 +617,7 @@
                     "name": "sweep",
                     "label": "$case_mode_sweep",
                     "pipeline_override": {
-                        "PQT_Portal_Dispatch": {
+                        "PQT_Portal_PickStage": {
                             "next": [
                                 "PQT_Portal_Sweep",
                                 "PQT_ReturnHome"
@@ -616,7 +629,7 @@
                     "name": "auto",
                     "label": "$case_mode_auto",
                     "pipeline_override": {
-                        "PQT_Portal_Dispatch": {
+                        "PQT_Portal_PickStage": {
                             "next": [
                                 "PQT_Portal_BattleStart",
                                 "PQT_ReturnHome"

@@ -21,7 +21,12 @@
     },
     "PQT_Startup_TapEnter": {
         "recognition": "OCR",
-        "roi": [180, 1050, 360, 0],
+        "roi": [
+            180,
+            1050,
+            360,
+            0
+        ],
         "expected": [
             "(?i)^Enter$",
             "(?i)Tap.*Start",
@@ -42,7 +47,12 @@
     },
     "PQT_Startup_ClosePopup": {
         "recognition": "OCR",
-        "roi": [410, 900, 300, 0],
+        "roi": [
+            180,
+            800,
+            360,
+            0
+        ],
         "expected": [
             "(?i)^Close$"
         ],
@@ -69,12 +79,22 @@
     },
     "PQT_DailyCheckIn_OpenBonus": {
         "recognition": "OCR",
-        "roi": [0, 175, 130, 290],
+        "roi": [
+            0,
+            175,
+            130,
+            290
+        ],
         "expected": [
             "(?i)^Bonus$"
         ],
         "action": "Click",
-        "target_offset": [0, -35, 0, 0],
+        "target_offset": [
+            0,
+            -35,
+            0,
+            0
+        ],
         "post_delay": 1500,
         "timeout": 6000,
         "next": [
@@ -84,20 +104,23 @@
     },
     "PQT_DailyCheckIn_Claim": {
         "recognition": "OCR",
-        "roi": [40, 240, 640, 880],
+        "roi": [
+            20,
+            240,
+            680,
+            900
+        ],
         "expected": [
-            "(?i)Check.?in",
-            "(?i)Sign.?in",
-            "(?i)Claim",
-            "(?i)Collect"
+            "(?i)^GET!+$"
         ],
         "action": "Click",
         "post_delay": 1200,
         "max_hit": 6,
         "timeout": 6000,
         "next": [
-            "PQT_ConfirmButton",
             "PQT_Popup_Close",
+            "PQT_Popup_PurchaseGuard",
+            "PQT_ConfirmButton",
             "PQT_DailyCheckIn_Claim",
             "PQT_ReturnHome"
         ]

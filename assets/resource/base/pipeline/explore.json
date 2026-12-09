@@ -9,12 +9,22 @@
     },
     "PQT_Explore_TapOCR": {
         "recognition": "OCR",
-        "roi": [440, 440, 200, 100],
+        "roi": [
+            440,
+            440,
+            200,
+            100
+        ],
         "expected": [
             "(?i)EXPLORE"
         ],
         "action": "Click",
-        "target_offset": [0, 95, 0, 0],
+        "target_offset": [
+            0,
+            95,
+            0,
+            0
+        ],
         "post_delay": 1500,
         "timeout": 2000,
         "next": [
@@ -25,13 +35,23 @@
     },
     "PQT_Explore_TapBuilding": {
         "recognition": "OCR",
-        "roi": [570, 340, 150, 180],
+        "roi": [
+            570,
+            340,
+            150,
+            180
+        ],
         "expected": [
             "(?i)MailBox",
             "(?i)Achievements"
         ],
         "action": "Click",
-        "target": [495, 555, 80, 90],
+        "target": [
+            495,
+            555,
+            80,
+            90
+        ],
         "post_delay": 1500,
         "timeout": 4000,
         "next": [
@@ -42,7 +62,12 @@
     },
     "PQT_Explore_ClaimDone": {
         "recognition": "OCR",
-        "roi": [40, 180, 640, 980],
+        "roi": [
+            40,
+            180,
+            640,
+            980
+        ],
         "expected": [
             "(?i)Claim",
             "(?i)Complete",
@@ -53,6 +78,7 @@
         "max_hit": 6,
         "timeout": 4000,
         "next": [
+            "PQT_Popup_PurchaseGuard",
             "PQT_ConfirmButton",
             "PQT_Explore_ClaimDone",
             "PQT_Explore_SelectMission",
@@ -61,7 +87,12 @@
     },
     "PQT_Explore_SelectMission": {
         "recognition": "OCR",
-        "roi": [40, 180, 640, 980],
+        "roi": [
+            40,
+            180,
+            640,
+            980
+        ],
         "expected": [
             "(?i)Explore",
             "(?i)Dispatch",
@@ -80,7 +111,12 @@
     },
     "PQT_Explore_AutoSelect": {
         "recognition": "OCR",
-        "roi": [360, 0, 360, 360],
+        "roi": [
+            360,
+            0,
+            360,
+            360
+        ],
         "expected": [
             "(?i)Auto.?Select",
             "(?i)Quick.?Select"
@@ -95,7 +131,12 @@
     },
     "PQT_Explore_Start": {
         "recognition": "OCR",
-        "roi": [80, 740, 560, 440],
+        "roi": [
+            80,
+            740,
+            560,
+            440
+        ],
         "expected": [
             "(?i)^Start$",
             "(?i)Confirm",
