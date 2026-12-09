@@ -144,9 +144,8 @@
     },
     "PQT_DailyQuest_ClaimAll": {
         "expected": [
-            "一鍵領取",
             "全部領取",
-            "領取"
+            "(?i)^Claim All$"
         ]
     },
     "PQT_WeeklyQuest_Entry": {
@@ -158,16 +157,14 @@
     },
     "PQT_WeeklyQuest_Tab": {
         "expected": [
-            "每週",
-            "週任務",
-            "周常"
+            "限時",
+            "(?i)Time.?limited"
         ]
     },
     "PQT_WeeklyQuest_ClaimAll": {
         "expected": [
-            "一鍵領取",
             "全部領取",
-            "領取"
+            "(?i)^Claim All$"
         ]
     },
     "PQT_ShopFreeGift_Entry": {
@@ -235,21 +232,6 @@
             "勝利",
             "通關",
             "繼續"
-        ]
-    },
-    "PQT_Portal_TapOCR": {
-        "expected": [
-            "傳送門",
-            "副本",
-            "(?i)^PORTAL$"
-        ]
-    },
-    "PQT_Portal_TapBuilding": {
-        "expected": [
-            "信箱",
-            "成就",
-            "(?i)MailBox",
-            "(?i)Achievements"
         ]
     },
     "PQT_Portal_Sweep": {
@@ -492,6 +474,29 @@
             "自動",
             "領取",
             "(?i)Auto\\s*Draw"
+        ]
+    },
+    "PQT_Portal_MaterialTab": {
+        "expected": [
+            "材料任務",
+            "(?i)Material mission"
+        ]
+    },
+    "PQT_DailyQuest_ClaimOne": {
+        "expected": [
+            "領取",
+            "(?i)^Claim$"
+        ]
+    },
+    "PQT_WeeklyQuest_ClaimOne": {
+        "expected": [
+            "領取",
+            "(?i)^Claim$"
+        ]
+    },
+    "PQT_Arena_NoAttempts": {
+        "expected": [
+            "^0/\\d$"
         ]
     }
 }

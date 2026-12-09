@@ -1,16 +1,26 @@
 {
     "PQT_Arena_Entry": {
         "recognition": "OCR",
-        "roi": [20, 680, 240, 340],
+        "roi": [
+            20,
+            680,
+            240,
+            340
+        ],
         "expected": [
             "(?i)^ARENA$"
         ],
         "action": "Click",
-        "target_offset": [0, 75, 0, 0],
+        "target_offset": [
+            0,
+            75,
+            0,
+            0
+        ],
         "post_delay": 1500,
         "timeout": 6000,
         "next": [
-            "PQT_Arena_OpenNormal",
+            "PQT_Arena_NoAttempts",
             "PQT_Arena_PickBot",
             "PQT_Arena_Fight",
             "PQT_ReturnHome"
@@ -18,7 +28,12 @@
     },
     "PQT_Arena_OpenNormal": {
         "recognition": "OCR",
-        "roi": [40, 220, 640, 760],
+        "roi": [
+            40,
+            220,
+            640,
+            760
+        ],
         "expected": [
             "(?i)^Arena$",
             "(?i)Normal Arena"
@@ -36,6 +51,7 @@
         "recognition": "DirectHit",
         "action": "DoNothing",
         "next": [
+            "PQT_Arena_NoAttempts",
             "PQT_Arena_PickBot",
             "PQT_Arena_Fight",
             "PQT_ReturnHome"
@@ -43,9 +59,14 @@
     },
     "PQT_Arena_PickBot": {
         "recognition": "OCR",
-        "roi": [40, 220, 640, 860],
+        "roi": [
+            450,
+            480,
+            240,
+            640
+        ],
         "expected": [
-            "^[A-Z][a-z]+[A-Z][a-z]+$"
+            "(?i)^Challenge$"
         ],
         "action": "Click",
         "post_delay": 1200,
@@ -59,7 +80,12 @@
     },
     "PQT_Arena_Fight": {
         "recognition": "OCR",
-        "roi": [40, 260, 640, 880],
+        "roi": [
+            40,
+            260,
+            640,
+            880
+        ],
         "expected": [
             "(?i)Challenge",
             "(?i)Fight",
@@ -76,7 +102,12 @@
     },
     "PQT_Arena_Result": {
         "recognition": "OCR",
-        "roi": [40, 180, 640, 980],
+        "roi": [
+            40,
+            180,
+            640,
+            980
+        ],
         "expected": [
             "(?i)Victory",
             "(?i)Defeat",
@@ -93,12 +124,22 @@
     },
     "PQT_GrandArena_Entry": {
         "recognition": "OCR",
-        "roi": [20, 680, 240, 340],
+        "roi": [
+            20,
+            680,
+            240,
+            340
+        ],
         "expected": [
             "(?i)^ARENA$"
         ],
         "action": "Click",
-        "target_offset": [0, 75, 0, 0],
+        "target_offset": [
+            0,
+            75,
+            0,
+            0
+        ],
         "post_delay": 1500,
         "timeout": 6000,
         "next": [
@@ -108,7 +149,12 @@
     },
     "PQT_GrandArena_Open": {
         "recognition": "OCR",
-        "roi": [40, 220, 640, 760],
+        "roi": [
+            40,
+            220,
+            640,
+            760
+        ],
         "expected": [
             "(?i)Grand\\s*Arena"
         ],
@@ -122,7 +168,12 @@
     },
     "PQT_GrandArena_Fight": {
         "recognition": "OCR",
-        "roi": [40, 260, 640, 880],
+        "roi": [
+            40,
+            260,
+            640,
+            880
+        ],
         "expected": [
             "(?i)Challenge",
             "(?i)Fight",
@@ -139,7 +190,12 @@
     },
     "PQT_GrandArena_Result": {
         "recognition": "OCR",
-        "roi": [40, 180, 640, 980],
+        "roi": [
+            40,
+            180,
+            640,
+            980
+        ],
         "expected": [
             "(?i)Victory",
             "(?i)Defeat",
@@ -153,5 +209,18 @@
             "PQT_GrandArena_Fight",
             "PQT_ReturnHome"
         ]
+    },
+    "PQT_Arena_NoAttempts": {
+        "recognition": "OCR",
+        "roi": [
+            140,
+            985,
+            140,
+            220
+        ],
+        "expected": [
+            "^0/\\d$"
+        ],
+        "action": "DoNothing"
     }
 }

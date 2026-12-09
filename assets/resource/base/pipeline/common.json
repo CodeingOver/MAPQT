@@ -1,7 +1,12 @@
 {
     "PQT_Popup_Close": {
         "recognition": "OCR",
-        "roi": [410, 900, 300, 0],
+        "roi": [
+            180,
+            900,
+            360,
+            0
+        ],
         "expected": [
             "(?i)^Close$"
         ],
@@ -12,12 +17,22 @@
     },
     "PQT_Popup_Close_WithDontShow": {
         "recognition": "OCR",
-        "roi": [40, 940, 360, 0],
+        "roi": [
+            40,
+            940,
+            360,
+            0
+        ],
         "expected": [
             "(?i)Don.?t show again"
         ],
         "action": "Click",
-        "target_offset": [-175, 0, 0, 0],
+        "target_offset": [
+            -175,
+            0,
+            0,
+            0
+        ],
         "post_delay": 500,
         "next": [
             "PQT_Popup_Close"
@@ -26,7 +41,12 @@
     },
     "PQT_Lobby_Marker": {
         "recognition": "OCR",
-        "roi": [570, 340, 150, 390],
+        "roi": [
+            570,
+            340,
+            150,
+            390
+        ],
         "expected": [
             "(?i)MailBox",
             "(?i)Achievements"
@@ -36,7 +56,12 @@
     },
     "PQT_Lobby_CityMarker": {
         "recognition": "OCR",
-        "roi": [20, 680, 450, 420],
+        "roi": [
+            20,
+            680,
+            450,
+            420
+        ],
         "expected": [
             "(?i)^ARENA$",
             "(?i)^STORY$"
@@ -57,12 +82,22 @@
     },
     "PQT_TapMainTab": {
         "recognition": "OCR",
-        "roi": [0, 1180, 110, 0],
+        "roi": [
+            0,
+            1180,
+            110,
+            0
+        ],
         "expected": [
             "(?i)^Main$"
         ],
         "action": "Click",
-        "target_offset": [0, -30, 0, 0],
+        "target_offset": [
+            0,
+            -30,
+            0,
+            0
+        ],
         "post_delay": 1200,
         "max_hit": 3,
         "timeout": 4000,
@@ -74,7 +109,12 @@
     },
     "PQT_TapBackButton": {
         "recognition": "OCR",
-        "roi": [0, 0, 720, 240],
+        "roi": [
+            0,
+            0,
+            720,
+            240
+        ],
         "expected": [
             "(?i)^Back$",
             "(?i)^Return$",
@@ -93,7 +133,12 @@
     },
     "PQT_DismissPopup": {
         "recognition": "OCR",
-        "roi": [0, 0, 720, 1280],
+        "roi": [
+            0,
+            0,
+            720,
+            1280
+        ],
         "expected": [
             "(?i)^Close$",
             "(?i)^Skip$",
@@ -107,7 +152,12 @@
     },
     "PQT_ConfirmButton": {
         "recognition": "OCR",
-        "roi": [60, 480, 600, 680],
+        "roi": [
+            60,
+            480,
+            600,
+            680
+        ],
         "expected": [
             "(?i)Confirm",
             "(?i)Claim",
@@ -121,12 +171,22 @@
     "PQT_TapBlank": {
         "recognition": "DirectHit",
         "action": "Click",
-        "target": [360, 1150, 20, 20],
+        "target": [
+            360,
+            1150,
+            20,
+            20
+        ],
         "post_delay": 700
     },
     "PQT_Reconnect": {
         "recognition": "OCR",
-        "roi": [80, 460, 560, 420],
+        "roi": [
+            80,
+            460,
+            560,
+            420
+        ],
         "expected": [
             "(?i)Reconnect",
             "(?i)Retry"

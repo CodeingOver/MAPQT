@@ -80,7 +80,9 @@
         {
             "name": "StartUp",
             "label": "$task_startup",
-            "group": ["system"],
+            "group": [
+                "system"
+            ],
             "entry": "PQT_StartGame",
             "default_check": true,
             "description": "$desc_task_startup",
@@ -92,7 +94,9 @@
         {
             "name": "DailyCheckIn",
             "label": "$task_daily_checkin",
-            "group": ["system"],
+            "group": [
+                "system"
+            ],
             "entry": "PQT_DailyCheckIn_Entry",
             "default_check": false,
             "description": "$desc_task_daily_checkin"
@@ -100,7 +104,9 @@
         {
             "name": "Mail",
             "label": "$task_mail",
-            "group": ["rewards"],
+            "group": [
+                "rewards"
+            ],
             "entry": "PQT_Mail_Entry",
             "default_check": false,
             "description": "$desc_task_mail"
@@ -108,7 +114,9 @@
         {
             "name": "FriendsAP",
             "label": "$task_friends_ap",
-            "group": ["rewards"],
+            "group": [
+                "rewards"
+            ],
             "entry": "PQT_Friends_Entry",
             "default_check": false,
             "description": "$desc_task_friends_ap"
@@ -116,7 +124,9 @@
         {
             "name": "DailyQuest",
             "label": "$task_daily_quest",
-            "group": ["rewards"],
+            "group": [
+                "rewards"
+            ],
             "entry": "PQT_DailyQuest_Entry",
             "default_check": false,
             "description": "$desc_task_daily_quest"
@@ -124,7 +134,9 @@
         {
             "name": "WeeklyQuest",
             "label": "$task_weekly_quest",
-            "group": ["rewards"],
+            "group": [
+                "rewards"
+            ],
             "entry": "PQT_WeeklyQuest_Entry",
             "default_check": false,
             "description": "$desc_task_weekly_quest"
@@ -132,7 +144,9 @@
         {
             "name": "ShopFreeGift",
             "label": "$task_shop_free",
-            "group": ["shop"],
+            "group": [
+                "shop"
+            ],
             "entry": "PQT_ShopFreeGift_Entry",
             "default_check": false,
             "description": "$desc_task_shop_free"
@@ -140,7 +154,9 @@
         {
             "name": "FreeSummon",
             "label": "$task_free_summon",
-            "group": ["shop"],
+            "group": [
+                "shop"
+            ],
             "entry": "PQT_FreeSummon_Entry",
             "default_check": false,
             "description": "$desc_task_free_summon"
@@ -148,7 +164,9 @@
         {
             "name": "Story",
             "label": "$task_story",
-            "group": ["pve"],
+            "group": [
+                "pve"
+            ],
             "entry": "PQT_Story_Entry",
             "default_check": false,
             "description": "$desc_task_story",
@@ -161,7 +179,9 @@
         {
             "name": "Portal",
             "label": "$task_portal",
-            "group": ["pve"],
+            "group": [
+                "pve"
+            ],
             "entry": "PQT_Portal_Entry",
             "default_check": false,
             "description": "$desc_task_portal",
@@ -174,7 +194,9 @@
         {
             "name": "Explore",
             "label": "$task_explore",
-            "group": ["pve"],
+            "group": [
+                "pve"
+            ],
             "entry": "PQT_Explore_Entry",
             "default_check": false,
             "description": "$desc_task_explore",
@@ -185,7 +207,9 @@
         {
             "name": "Arena",
             "label": "$task_arena",
-            "group": ["pvp"],
+            "group": [
+                "pvp"
+            ],
             "entry": "PQT_Arena_Entry",
             "default_check": false,
             "description": "$desc_task_arena",
@@ -197,7 +221,9 @@
         {
             "name": "GrandArena",
             "label": "$task_grand_arena",
-            "group": ["pvp"],
+            "group": [
+                "pvp"
+            ],
             "entry": "PQT_GrandArena_Entry",
             "default_check": false,
             "description": "$desc_task_grand_arena",
@@ -208,7 +234,9 @@
         {
             "name": "Tower",
             "label": "$task_tower",
-            "group": ["pvp"],
+            "group": [
+                "pvp"
+            ],
             "entry": "PQT_Tower_Entry",
             "default_check": false,
             "description": "$desc_task_tower",
@@ -220,7 +248,9 @@
         {
             "name": "Dungeons",
             "label": "$task_dungeons",
-            "group": ["pvp"],
+            "group": [
+                "pvp"
+            ],
             "entry": "PQT_Dungeons_Entry",
             "default_check": false,
             "description": "$desc_task_dungeons",
@@ -232,7 +262,9 @@
         {
             "name": "Invasion",
             "label": "$task_invasion",
-            "group": ["pvp"],
+            "group": [
+                "pvp"
+            ],
             "entry": "PQT_Invasion_Entry",
             "default_check": false,
             "description": "$desc_task_invasion",
@@ -243,7 +275,9 @@
         {
             "name": "FactionWar",
             "label": "$task_faction_war",
-            "group": ["events"],
+            "group": [
+                "events"
+            ],
             "entry": "PQT_FactionWar_Entry",
             "default_check": false,
             "description": "$desc_task_faction_war",
@@ -254,7 +288,9 @@
         {
             "name": "MonthlyCarnival",
             "label": "$task_monthly_carnival",
-            "group": ["events"],
+            "group": [
+                "events"
+            ],
             "entry": "PQT_MonthlyCarnival_Entry",
             "default_check": false,
             "description": "$desc_task_monthly_carnival"
@@ -262,7 +298,9 @@
         {
             "name": "TreasureHunt",
             "label": "$task_treasure_hunt",
-            "group": ["events"],
+            "group": [
+                "events"
+            ],
             "entry": "PQT_TreasureHunt_Entry",
             "default_check": false,
             "description": "$desc_task_treasure_hunt"
@@ -270,7 +308,9 @@
         {
             "name": "CloseDown",
             "label": "$task_shutdown",
-            "group": ["system"],
+            "group": [
+                "system"
+            ],
             "entry": "PQT_StopGame",
             "default_check": false,
             "description": "$desc_task_shutdown",
@@ -462,15 +502,31 @@
         "portal_type": {
             "type": "select",
             "label": "$opt_portal_type",
-            "default_case": "energy",
+            "default_case": "any",
             "cases": [
+                {
+                    "name": "any",
+                    "label": "$case_portal_any",
+                    "pipeline_override": {
+                        "PQT_Portal_SelectType": {
+                            "expected": [
+                                "(?i)^ENERGY$",
+                                "(?i)^COINS?$",
+                                "(?i)^GIFT$",
+                                "能量",
+                                "金幣",
+                                "禮物"
+                            ]
+                        }
+                    }
+                },
                 {
                     "name": "energy",
                     "label": "$case_portal_energy",
                     "pipeline_override": {
                         "PQT_Portal_SelectType": {
                             "expected": [
-                                "(?i)Energy",
+                                "(?i)^ENERGY$",
                                 "能量"
                             ]
                         }
@@ -482,7 +538,7 @@
                     "pipeline_override": {
                         "PQT_Portal_SelectType": {
                             "expected": [
-                                "(?i)Coins?",
+                                "(?i)^COINS?$",
                                 "金幣"
                             ]
                         }
@@ -494,7 +550,7 @@
                     "pipeline_override": {
                         "PQT_Portal_SelectType": {
                             "expected": [
-                                "(?i)Gift",
+                                "(?i)^GIFT$",
                                 "禮物"
                             ]
                         }
@@ -509,6 +565,12 @@
                                 "(?i)Club",
                                 "社團"
                             ]
+                        },
+                        "PQT_Portal_TapBuilding": {
+                            "next": [
+                                "PQT_Portal_MaterialTab",
+                                "PQT_ReturnHome"
+                            ]
                         }
                     }
                 },
@@ -521,6 +583,12 @@
                                 "(?i)Element",
                                 "屬性",
                                 "元素"
+                            ]
+                        },
+                        "PQT_Portal_TapBuilding": {
+                            "next": [
+                                "PQT_Portal_MaterialTab",
+                                "PQT_ReturnHome"
                             ]
                         }
                     }
@@ -567,44 +635,84 @@
                     "name": "1",
                     "label": "$case_repeat_1",
                     "pipeline_override": {
-                        "PQT_Story_Sweep": { "max_hit": 1 },
-                        "PQT_Story_BattleStart": { "max_hit": 1 },
-                        "PQT_Portal_Sweep": { "max_hit": 1 },
-                        "PQT_Portal_BattleStart": { "max_hit": 1 },
-                        "PQT_FactionWar_Sweep": { "max_hit": 1 }
+                        "PQT_Story_Sweep": {
+                            "max_hit": 1
+                        },
+                        "PQT_Story_BattleStart": {
+                            "max_hit": 1
+                        },
+                        "PQT_Portal_Sweep": {
+                            "max_hit": 1
+                        },
+                        "PQT_Portal_BattleStart": {
+                            "max_hit": 1
+                        },
+                        "PQT_FactionWar_Sweep": {
+                            "max_hit": 1
+                        }
                     }
                 },
                 {
                     "name": "3",
                     "label": "$case_repeat_3",
                     "pipeline_override": {
-                        "PQT_Story_Sweep": { "max_hit": 3 },
-                        "PQT_Story_BattleStart": { "max_hit": 3 },
-                        "PQT_Portal_Sweep": { "max_hit": 3 },
-                        "PQT_Portal_BattleStart": { "max_hit": 3 },
-                        "PQT_FactionWar_Sweep": { "max_hit": 3 }
+                        "PQT_Story_Sweep": {
+                            "max_hit": 3
+                        },
+                        "PQT_Story_BattleStart": {
+                            "max_hit": 3
+                        },
+                        "PQT_Portal_Sweep": {
+                            "max_hit": 3
+                        },
+                        "PQT_Portal_BattleStart": {
+                            "max_hit": 3
+                        },
+                        "PQT_FactionWar_Sweep": {
+                            "max_hit": 3
+                        }
                     }
                 },
                 {
                     "name": "5",
                     "label": "$case_repeat_5",
                     "pipeline_override": {
-                        "PQT_Story_Sweep": { "max_hit": 5 },
-                        "PQT_Story_BattleStart": { "max_hit": 5 },
-                        "PQT_Portal_Sweep": { "max_hit": 5 },
-                        "PQT_Portal_BattleStart": { "max_hit": 5 },
-                        "PQT_FactionWar_Sweep": { "max_hit": 5 }
+                        "PQT_Story_Sweep": {
+                            "max_hit": 5
+                        },
+                        "PQT_Story_BattleStart": {
+                            "max_hit": 5
+                        },
+                        "PQT_Portal_Sweep": {
+                            "max_hit": 5
+                        },
+                        "PQT_Portal_BattleStart": {
+                            "max_hit": 5
+                        },
+                        "PQT_FactionWar_Sweep": {
+                            "max_hit": 5
+                        }
                     }
                 },
                 {
                     "name": "10",
                     "label": "$case_repeat_10",
                     "pipeline_override": {
-                        "PQT_Story_Sweep": { "max_hit": 10 },
-                        "PQT_Story_BattleStart": { "max_hit": 10 },
-                        "PQT_Portal_Sweep": { "max_hit": 10 },
-                        "PQT_Portal_BattleStart": { "max_hit": 10 },
-                        "PQT_FactionWar_Sweep": { "max_hit": 10 }
+                        "PQT_Story_Sweep": {
+                            "max_hit": 10
+                        },
+                        "PQT_Story_BattleStart": {
+                            "max_hit": 10
+                        },
+                        "PQT_Portal_Sweep": {
+                            "max_hit": 10
+                        },
+                        "PQT_Portal_BattleStart": {
+                            "max_hit": 10
+                        },
+                        "PQT_FactionWar_Sweep": {
+                            "max_hit": 10
+                        }
                     }
                 }
             ]
@@ -682,16 +790,24 @@
                     "name": "3",
                     "label": "$case_repeat_3",
                     "pipeline_override": {
-                        "PQT_Arena_PickBot": { "max_hit": 3 },
-                        "PQT_Arena_Fight": { "max_hit": 3 }
+                        "PQT_Arena_PickBot": {
+                            "max_hit": 3
+                        },
+                        "PQT_Arena_Fight": {
+                            "max_hit": 3
+                        }
                     }
                 },
                 {
                     "name": "5",
                     "label": "$case_repeat_5",
                     "pipeline_override": {
-                        "PQT_Arena_PickBot": { "max_hit": 5 },
-                        "PQT_Arena_Fight": { "max_hit": 5 }
+                        "PQT_Arena_PickBot": {
+                            "max_hit": 5
+                        },
+                        "PQT_Arena_Fight": {
+                            "max_hit": 5
+                        }
                     }
                 }
             ]
@@ -704,17 +820,29 @@
                 {
                     "name": "1",
                     "label": "$case_repeat_1",
-                    "pipeline_override": { "PQT_GrandArena_Fight": { "max_hit": 1 } }
+                    "pipeline_override": {
+                        "PQT_GrandArena_Fight": {
+                            "max_hit": 1
+                        }
+                    }
                 },
                 {
                     "name": "3",
                     "label": "$case_repeat_3",
-                    "pipeline_override": { "PQT_GrandArena_Fight": { "max_hit": 3 } }
+                    "pipeline_override": {
+                        "PQT_GrandArena_Fight": {
+                            "max_hit": 3
+                        }
+                    }
                 },
                 {
                     "name": "5",
                     "label": "$case_repeat_5",
-                    "pipeline_override": { "PQT_GrandArena_Fight": { "max_hit": 5 } }
+                    "pipeline_override": {
+                        "PQT_GrandArena_Fight": {
+                            "max_hit": 5
+                        }
+                    }
                 }
             ]
         },
@@ -728,7 +856,10 @@
                     "label": "$case_diff_normal",
                     "pipeline_override": {
                         "PQT_Tower_Difficulty": {
-                            "expected": ["(?i)^Normal$", "普通"]
+                            "expected": [
+                                "(?i)^Normal$",
+                                "普通"
+                            ]
                         }
                     }
                 },
@@ -737,7 +868,10 @@
                     "label": "$case_diff_hard",
                     "pipeline_override": {
                         "PQT_Tower_Difficulty": {
-                            "expected": ["(?i)^Hard$", "困難"]
+                            "expected": [
+                                "(?i)^Hard$",
+                                "困難"
+                            ]
                         }
                     }
                 }
@@ -787,7 +921,11 @@
                     "label": "$case_dungeon_abyss",
                     "pipeline_override": {
                         "PQT_Dungeons_SelectBranch": {
-                            "expected": ["(?i)Eye of the Abyss", "(?i)Abyss", "深淵"]
+                            "expected": [
+                                "(?i)Eye of the Abyss",
+                                "(?i)Abyss",
+                                "深淵"
+                            ]
                         }
                     }
                 },
@@ -796,7 +934,12 @@
                     "label": "$case_dungeon_flame",
                     "pipeline_override": {
                         "PQT_Dungeons_SelectBranch": {
-                            "expected": ["(?i)Flame", "(?i)Fire", "火焰", "烈焰"]
+                            "expected": [
+                                "(?i)Flame",
+                                "(?i)Fire",
+                                "火焰",
+                                "烈焰"
+                            ]
                         }
                     }
                 },
@@ -805,7 +948,12 @@
                     "label": "$case_dungeon_frozen",
                     "pipeline_override": {
                         "PQT_Dungeons_SelectBranch": {
-                            "expected": ["(?i)Frozen", "(?i)Water", "冰霜", "寒冰"]
+                            "expected": [
+                                "(?i)Frozen",
+                                "(?i)Water",
+                                "冰霜",
+                                "寒冰"
+                            ]
                         }
                     }
                 },
@@ -814,7 +962,12 @@
                     "label": "$case_dungeon_storm",
                     "pipeline_override": {
                         "PQT_Dungeons_SelectBranch": {
-                            "expected": ["(?i)Storm", "(?i)Wind", "風暴", "疾風"]
+                            "expected": [
+                                "(?i)Storm",
+                                "(?i)Wind",
+                                "風暴",
+                                "疾風"
+                            ]
                         }
                     }
                 },
@@ -823,7 +976,12 @@
                     "label": "$case_dungeon_thunder",
                     "pipeline_override": {
                         "PQT_Dungeons_SelectBranch": {
-                            "expected": ["(?i)Thunder", "(?i)Lightning", "雷霆", "雷電"]
+                            "expected": [
+                                "(?i)Thunder",
+                                "(?i)Lightning",
+                                "雷霆",
+                                "雷電"
+                            ]
                         }
                     }
                 }
@@ -837,22 +995,38 @@
                 {
                     "name": "1",
                     "label": "$case_repeat_1",
-                    "pipeline_override": { "PQT_Dungeons_Fight": { "max_hit": 1 } }
+                    "pipeline_override": {
+                        "PQT_Dungeons_Fight": {
+                            "max_hit": 1
+                        }
+                    }
                 },
                 {
                     "name": "3",
                     "label": "$case_repeat_3",
-                    "pipeline_override": { "PQT_Dungeons_Fight": { "max_hit": 3 } }
+                    "pipeline_override": {
+                        "PQT_Dungeons_Fight": {
+                            "max_hit": 3
+                        }
+                    }
                 },
                 {
                     "name": "5",
                     "label": "$case_repeat_5",
-                    "pipeline_override": { "PQT_Dungeons_Fight": { "max_hit": 5 } }
+                    "pipeline_override": {
+                        "PQT_Dungeons_Fight": {
+                            "max_hit": 5
+                        }
+                    }
                 },
                 {
                     "name": "10",
                     "label": "$case_repeat_10",
-                    "pipeline_override": { "PQT_Dungeons_Fight": { "max_hit": 10 } }
+                    "pipeline_override": {
+                        "PQT_Dungeons_Fight": {
+                            "max_hit": 10
+                        }
+                    }
                 }
             ]
         },
@@ -864,12 +1038,20 @@
                 {
                     "name": "1",
                     "label": "$case_repeat_1",
-                    "pipeline_override": { "PQT_Invasion_Fight": { "max_hit": 1 } }
+                    "pipeline_override": {
+                        "PQT_Invasion_Fight": {
+                            "max_hit": 1
+                        }
+                    }
                 },
                 {
                     "name": "2",
                     "label": "$case_repeat_2_free",
-                    "pipeline_override": { "PQT_Invasion_Fight": { "max_hit": 2 } }
+                    "pipeline_override": {
+                        "PQT_Invasion_Fight": {
+                            "max_hit": 2
+                        }
+                    }
                 }
             ]
         }

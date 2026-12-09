@@ -92,5 +92,6 @@
     "case_dungeon_storm": "Valley of the Storm",
     "case_dungeon_thunder": "Cave of the Thunder",
     "case_enabled": "Enabled",
-    "case_disabled": "Disabled"
+    "case_disabled": "Disabled",
+    "case_portal_any": "Any available"
 }

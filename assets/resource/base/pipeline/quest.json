@@ -1,14 +1,24 @@
 {
     "PQT_DailyQuest_Entry": {
         "recognition": "OCR",
-        "roi": [570, 340, 150, 290],
+        "roi": [
+            570,
+            340,
+            150,
+            290
+        ],
         "expected": [
             "(?i)Achievements?",
             "(?i)Quest",
             "(?i)Mission"
         ],
         "action": "Click",
-        "target_offset": [0, -25, 0, 0],
+        "target_offset": [
+            0,
+            -25,
+            0,
+            0
+        ],
         "post_delay": 1200,
         "timeout": 6000,
         "next": [
@@ -18,32 +28,45 @@
     },
     "PQT_DailyQuest_ClaimAll": {
         "recognition": "OCR",
-        "roi": [60, 220, 600, 980],
+        "roi": [
+            430,
+            100,
+            290,
+            260
+        ],
         "expected": [
-            "(?i)Claim All",
-            "(?i)Collect All",
-            "(?i)Claim"
+            "(?i)^Claim All$"
         ],
         "action": "Click",
         "post_delay": 1000,
-        "max_hit": 8,
+        "max_hit": 2,
         "timeout": 5000,
         "next": [
             "PQT_ConfirmButton",
-            "PQT_DailyQuest_ClaimAll",
+            "PQT_WeeklyQuest_ClaimOne",
             "PQT_ReturnHome"
         ]
     },
     "PQT_WeeklyQuest_Entry": {
         "recognition": "OCR",
-        "roi": [570, 340, 150, 290],
+        "roi": [
+            570,
+            340,
+            150,
+            290
+        ],
         "expected": [
             "(?i)Achievements?",
             "(?i)Quest",
             "(?i)Mission"
         ],
         "action": "Click",
-        "target_offset": [0, -25, 0, 0],
+        "target_offset": [
+            0,
+            -25,
+            0,
+            0
+        ],
         "post_delay": 1200,
         "timeout": 6000,
         "next": [
@@ -53,9 +76,14 @@
     },
     "PQT_WeeklyQuest_Tab": {
         "recognition": "OCR",
-        "roi": [0, 80, 720, 340],
+        "roi": [
+            250,
+            1030,
+            300,
+            260
+        ],
         "expected": [
-            "(?i)Weekly"
+            "(?i)Time.?limited"
         ],
         "action": "Click",
         "post_delay": 1200,
@@ -67,19 +95,64 @@
     },
     "PQT_WeeklyQuest_ClaimAll": {
         "recognition": "OCR",
-        "roi": [60, 220, 600, 980],
+        "roi": [
+            430,
+            100,
+            290,
+            260
+        ],
         "expected": [
-            "(?i)Claim All",
-            "(?i)Collect All",
-            "(?i)Claim"
+            "(?i)^Claim All$"
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "max_hit": 2,
+        "timeout": 5000,
+        "next": [
+            "PQT_ConfirmButton",
+            "PQT_WeeklyQuest_ClaimOne",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_DailyQuest_ClaimOne": {
+        "recognition": "OCR",
+        "roi": [
+            380,
+            330,
+            340,
+            1000
+        ],
+        "expected": [
+            "(?i)^Claim$"
         ],
         "action": "Click",
         "post_delay": 1000,
         "max_hit": 8,
-        "timeout": 5000,
+        "timeout": 4000,
         "next": [
             "PQT_ConfirmButton",
-            "PQT_WeeklyQuest_ClaimAll",
+            "PQT_DailyQuest_ClaimOne",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_WeeklyQuest_ClaimOne": {
+        "recognition": "OCR",
+        "roi": [
+            380,
+            330,
+            340,
+            1000
+        ],
+        "expected": [
+            "(?i)^Claim$"
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "max_hit": 8,
+        "timeout": 4000,
+        "next": [
+            "PQT_ConfirmButton",
+            "PQT_WeeklyQuest_ClaimOne",
             "PQT_ReturnHome"
         ]
     }

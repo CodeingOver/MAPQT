@@ -92,5 +92,6 @@
     "case_dungeon_storm": "Valley of the Storm（風）",
     "case_dungeon_thunder": "Cave of the Thunder（雷）",
     "case_enabled": "開啟",
-    "case_disabled": "關閉"
+    "case_disabled": "關閉",
+    "case_portal_any": "任一可用"
 }
