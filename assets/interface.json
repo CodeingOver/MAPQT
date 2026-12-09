@@ -317,6 +317,16 @@
             "option": [
                 "package_override"
             ]
+        },
+        {
+            "name": "EventBattery",
+            "label": "$task_event_battery",
+            "group": [
+                "events"
+            ],
+            "entry": "PQT_EventBattery_Entry",
+            "default_check": false,
+            "description": "$desc_task_event_battery"
         }
     ],
     "option": {

@@ -93,5 +93,7 @@
     "case_dungeon_thunder": "Cave of the Thunder",
     "case_enabled": "Enabled",
     "case_disabled": "Disabled",
-    "case_portal_any": "Any available"
+    "case_portal_any": "Any available",
+    "task_event_battery": "Center event: collect battery",
+    "desc_task_event_battery": "Tap the event in the middle of the lobby, tap the battery icon, then press Collect. Never presses Upgrade."
 }

@@ -93,5 +93,7 @@
     "case_dungeon_thunder": "Cave of the Thunder（雷）",
     "case_enabled": "開啟",
     "case_disabled": "關閉",
-    "case_portal_any": "任一可用"
+    "case_portal_any": "任一可用",
+    "task_event_battery": "中央活動：領取電池",
+    "desc_task_event_battery": "點擊大廳中央的活動，點擊電池圖示後按 Collect。絕不按 Upgrade。"
 }

@@ -125,5 +125,75 @@
             "PQT_ConfirmButton",
             "PQT_ReturnHome"
         ]
+    },
+    "PQT_EventBattery_Entry": {
+        "recognition": "OCR",
+        "roi": [
+            260,
+            560,
+            200,
+            360
+        ],
+        "expected": [
+            "(?i)^EVENT$"
+        ],
+        "action": "Click",
+        "target_offset": [
+            0,
+            80,
+            0,
+            0
+        ],
+        "post_delay": 1800,
+        "timeout": 6000,
+        "next": [
+            "PQT_EventBattery_OpenBattery",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_EventBattery_OpenBattery": {
+        "recognition": "OCR",
+        "roi": [
+            20,
+            1080,
+            200,
+            260
+        ],
+        "expected": [
+            "^\\d+/\\d+$"
+        ],
+        "action": "Click",
+        "target_offset": [
+            0,
+            -65,
+            0,
+            0
+        ],
+        "post_delay": 1200,
+        "timeout": 6000,
+        "next": [
+            "PQT_EventBattery_Collect",
+            "PQT_ReturnHome"
+        ]
+    },
+    "PQT_EventBattery_Collect": {
+        "recognition": "OCR",
+        "roi": [
+            300,
+            900,
+            380,
+            300
+        ],
+        "expected": [
+            "(?i)^Collect$"
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "timeout": 4000,
+        "max_hit": 1,
+        "next": [
+            "PQT_Popup_Close",
+            "PQT_ReturnHome"
+        ]
     }
 }

@@ -93,5 +93,7 @@
     "case_dungeon_thunder": "Cave of the Thunder (Sét)",
     "case_enabled": "Bật",
     "case_disabled": "Tắt",
-    "case_portal_any": "Bất kỳ (có sẵn)"
+    "case_portal_any": "Bất kỳ (có sẵn)",
+    "task_event_battery": "Event giữa màn hình: nhận pin",
+    "desc_task_event_battery": "Bấm vào event ở giữa màn hình chính, bấm biểu tượng pin rồi nhấn Collect. Không bao giờ bấm Upgrade."
 }
