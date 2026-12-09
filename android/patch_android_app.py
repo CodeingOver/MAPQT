@@ -224,6 +224,77 @@ def main() -> None:
     shutil.copy2(dl_src, dl_dst)
     print(f"[ok]   Installed multi-stream downloader -> {dl_dst.relative_to(maafwapp)}")
 
+    # 11. Disable R8 minification on release builds (~2+ min faster Gradle build; negligible APK size delta)
+    replace_exact(
+        maafwapp / "build-logic" / "convention" / "src" / "main" / "kotlin" / "com" / "aliothmoon" / "maafw" / "gradle" / "AndroidApplicationConventionPlugin.kt",
+        "                    isMinifyEnabled = true",
+        "                    isMinifyEnabled = false",
+        "AndroidApplicationConventionPlugin disable R8 minification",
+    )
+
+    # 12. Read runtime versionCode & versionName from PackageInfo (enables 30s asset-only APK repacking
+    #     while keeping PiInstaller unpack detection, OTA version comparison, and About UI accurate)
+    replace_exact(
+        maafwapp / "app" / "src" / "main" / "java" / "com" / "aliothmoon" / "maafw" / "di" / "ProjectModule.kt",
+        "            versionCode = BuildConfig.VERSION_CODE,",
+        """            versionCode = runCatching {
+                androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(
+                    androidContext().packageManager.getPackageInfo(androidContext().packageName, 0),
+                ).toInt()
+            }.getOrDefault(BuildConfig.VERSION_CODE),""",
+        "ProjectModule runtime PackageInfo versionCode",
+    )
+    replace_exact(
+        maafwapp / "app" / "src" / "main" / "java" / "com" / "aliothmoon" / "maafw" / "di" / "ViewModelModule.kt",
+        """            updateDownloader = get(),
+            apkInstaller = get(),
+        )""",
+        """            updateDownloader = get(),
+            apkInstaller = get(),
+            currentVersion = runCatching {
+                androidContext().packageManager.getPackageInfo(androidContext().packageName, 0)
+                    .versionName?.takeIf { it.isNotBlank() }
+            }.getOrNull() ?: com.aliothmoon.maafw.BuildConfig.VERSION_NAME,
+        )""",
+        "ViewModelModule runtime PackageInfo currentVersion",
+    )
+    replace_exact(
+        maafwapp / "app" / "src" / "main" / "java" / "com" / "aliothmoon" / "maafw" / "ui" / "home" / "HomeScreen.kt",
+        "        MaaInfoRow(stringResource(R.string.settings_version), BuildConfig.VERSION_NAME)",
+        """        val installedVersion = remember(context) {
+            runCatching {
+                context.packageManager.getPackageInfo(context.packageName, 0)
+                    .versionName?.takeIf { it.isNotBlank() }
+            }.getOrNull() ?: BuildConfig.VERSION_NAME
+        }
+        MaaInfoRow(stringResource(R.string.settings_version), installedVersion)""",
+        "HomeScreen runtime PackageInfo versionName",
+    )
+    replace_exact(
+        maafwapp / "app" / "src" / "main" / "java" / "com" / "aliothmoon" / "maafw" / "ui" / "settings" / "SettingsScreen.kt",
+        """        if (BuildConfig.MAFW_PROJECT_VERSION.isNotEmpty()) {
+            VersionRow(
+                label = stringResource(R.string.settings_version_of, appLabel),
+                value = BuildConfig.MAFW_PROJECT_VERSION,
+                icon = MaaIcons.ProjectVersion,
+            )
+        }""",
+        """        val installedVersion = remember(context) {
+            runCatching {
+                context.packageManager.getPackageInfo(context.packageName, 0)
+                    .versionName?.takeIf { it.isNotBlank() }
+            }.getOrNull() ?: BuildConfig.MAFW_PROJECT_VERSION
+        }
+        if (installedVersion.isNotEmpty()) {
+            VersionRow(
+                label = stringResource(R.string.settings_version_of, appLabel),
+                value = installedVersion,
+                icon = MaaIcons.ProjectVersion,
+            )
+        }""",
+        "SettingsScreen runtime PackageInfo versionName",
+    )
+
     print("All MAPQT Android shell patches applied cleanly!")
 
 

@@ -2,17 +2,19 @@ name: Android APK (Shizuku)
 
 on:
   push:
-    branches:
-      - main
     tags:
       - "v[0-9]+.[0-9]+.[0-9]+*"
-    paths:
-      - ".github/workflows/android.yml"
-      - "android/**"
-      - "assets/**"
-      - "tools/configure.py"
-      - "tools/install.py"
   workflow_dispatch:
+    inputs:
+      build_mode:
+        description: "Build mode: auto (30s repack if only assets changed), fast_repack, or full_gradle"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - fast_repack
+          - full_gradle
 
 permissions:
   contents: write
@@ -21,6 +23,7 @@ env:
   MAAFW_TAG: v5.16.1
   MAAFWAPP_REPO: Aliothmoon/MaaFwApp
   MAAFWAPP_REF: 1736e50deef562dc7bc0addf7c232a64897b55ac
+  TARGET_ABI: arm64-v8a
 
 concurrency:
   group: android-apk-${{ github.ref }}
@@ -28,14 +31,8 @@ concurrency:
 
 jobs:
   build-android:
-    name: Build Android APK (${{ matrix.abi }})
+    name: Build & Publish Android APK (arm64-v8a)
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        abi:
-          - arm64-v8a
-          - x86_64
 
     steps:
       - name: Checkout MAPQT
@@ -73,46 +70,56 @@ jobs:
           echo "assets_dir=$(realpath mapqt/install)" >> "$GITHUB_OUTPUT"
           echo "profile_path=$(realpath mapqt/android/pi-profile.yaml)" >> "$GITHUB_OUTPUT"
 
-      - name: Checkout MaaFwApp Android host
-        uses: actions/checkout@v4
-        with:
-          repository: ${{ env.MAAFWAPP_REPO }}
-          ref: ${{ env.MAAFWAPP_REF }}
-          path: maafwapp
-
-      - name: Apply MAPQT Vietnamese UI, Portrait Display & GitHub OTA patches
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 mapqt/android/patch_android_app.py maafwapp
-
-      - name: Download MaaFramework Android native libraries
+      - name: Decide build mode (fast_repack vs full_gradle)
+        id: mode
         shell: bash
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REQUESTED_MODE: ${{ inputs.build_mode || 'auto' }}
         run: |
           set -euo pipefail
-          cd maafwapp
-          python3 scripts/setup_maa_framework.py --tag "${MAAFW_TAG}" --abi "${{ matrix.abi }}"
+          SHELL_HASH=$(python3 -c 'import hashlib,os,sys; h=hashlib.sha256(); [h.update(v.encode()+b"\0") for v in sys.argv[1:]]; root="mapqt/android"; files=sorted(os.path.relpath(os.path.join(dp,fn),root) for dp,_,fns in os.walk(root) for fn in fns); [h.update(rel.encode()+b"\0"+open(os.path.join(root,rel),"rb").read()+b"\0") for rel in files]; print(h.hexdigest())' "${MAAFW_TAG}" "${MAAFWAPP_REPO}" "${MAAFWAPP_REF}")
+          echo "shell_hash=${SHELL_HASH}" >> "$GITHUB_OUTPUT"
+          echo "Current Android shell hash: ${SHELL_HASH}"
 
-      - name: Setup Java 17
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: "17"
+          if [[ "${REQUESTED_MODE}" == "full_gradle" ]]; then
+            echo "effective=full_gradle" >> "$GITHUB_OUTPUT"
+            echo "Requested full_gradle explicitly."
+            exit 0
+          fi
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
+          BASE_DIR="${RUNNER_TEMP}/base-release"
+          mkdir -p "${BASE_DIR}"
+          RELEASES_JSON="${BASE_DIR}/releases.json"
+          gh api "repos/${GITHUB_REPOSITORY}/releases?per_page=15" > "${RELEASES_JSON}"
 
-      - name: Install Android SDK components
-        shell: bash
-        run: |
-          set -euo pipefail
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager \
-            "platforms;android-37.0" \
-            "build-tools;36.0.0" \
-            "cmake;3.22.1"
+          MATCH_TAG=$(python3 -c 'import json,sys; rels=json.load(open(sys.argv[1])); abi,cur=sys.argv[2],sys.argv[3]; print(next((r["tag_name"] for r in rels if not r.get("draft") and r.get("tag_name")!=cur and "base-shell.hash" in [a["name"] for a in r.get("assets",[])] and any(n.startswith(f"MAPQT-android-{abi}-") and n.endswith(".apk") for n in [a["name"] for a in r.get("assets",[])])), ""))' "${RELEASES_JSON}" "${TARGET_ABI}" "${{ steps.payload.outputs.version }}")
+
+          if [[ -z "${MATCH_TAG}" ]]; then
+            if [[ "${REQUESTED_MODE}" == "fast_repack" ]]; then
+              echo "ERROR: fast_repack requested, but no previous release with base-shell.hash + arm64-v8a APK found!"
+              exit 1
+            fi
+            echo "No compatible base release with base-shell.hash yet -> using full_gradle."
+            echo "effective=full_gradle" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          gh release download "${MATCH_TAG}" -R "${GITHUB_REPOSITORY}" -p "base-shell.hash" -D "${BASE_DIR}" --clobber
+          BASE_HASH=$(tr -d '[:space:]' < "${BASE_DIR}/base-shell.hash")
+          echo "Latest base release ${MATCH_TAG} shell hash: ${BASE_HASH}"
+
+          if [[ "${BASE_HASH}" == "${SHELL_HASH}" || "${REQUESTED_MODE}" == "fast_repack" ]]; then
+            gh release download "${MATCH_TAG}" -R "${GITHUB_REPOSITORY}" -p "MAPQT-android-${TARGET_ABI}-*.apk" -D "${BASE_DIR}" --clobber
+            BASE_APK=$(find "${BASE_DIR}" -maxdepth 1 -type f -name "MAPQT-android-${TARGET_ABI}-*.apk" | head -n 1)
+            echo "Using fast_repack from ${BASE_APK}!"
+            echo "effective=fast_repack" >> "$GITHUB_OUTPUT"
+            echo "base_apk=${BASE_APK}" >> "$GITHUB_OUTPUT"
+            echo "base_tag=${MATCH_TAG}" >> "$GITHUB_OUTPUT"
+          else
+            echo "Android shell files changed (${BASE_HASH:0:12} -> ${SHELL_HASH:0:12}) -> using full_gradle."
+            echo "effective=full_gradle" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Prepare APK signing keystore
         id: signing
@@ -132,8 +139,6 @@ jobs:
             echo "key_alias=${SECRET_KEY_ALIAS}" >> "$GITHUB_OUTPUT"
             echo "key_password=${SECRET_KEY_PASSWORD}" >> "$GITHUB_OUTPUT"
           else
-            # Fallback ephemeral keystore for forks without release secrets configured.
-            # Releases on CodeingOver/MAPQT use persistent Secrets so OTA upgrades install in-place.
             keytool -genkeypair -v \
               -keystore "${KEYSTORE_FILE}" \
               -storetype PKCS12 \
@@ -150,10 +155,112 @@ jobs:
             echo "key_password=mapqt-ci-keystore" >> "$GITHUB_OUTPUT"
           fi
 
+      # ==================== WAY 1: FAST ASSET REPACK (~30s) ====================
+      - name: Fast repack APK (assets/pi.zip + manifest version + re-sign)
+        if: steps.mode.outputs.effective == 'fast_repack'
+        id: repack
+        shell: bash
+        env:
+          KEYSTORE_PATH: ${{ steps.signing.outputs.keystore_path }}
+          KEYSTORE_PASSWORD: ${{ steps.signing.outputs.keystore_password }}
+          KEY_ALIAS: ${{ steps.signing.outputs.key_alias }}
+          KEY_PASSWORD: ${{ steps.signing.outputs.key_password }}
+        run: |
+          set -euo pipefail
+          WORK_DIR="${RUNNER_TEMP}/repack-work"
+          mkdir -p "${WORK_DIR}"
+          UNSIGNED_APK="${WORK_DIR}/unsigned.apk"
+          ALIGNED_APK="${WORK_DIR}/aligned.apk"
+          SIGNED_APK="${WORK_DIR}/signed.apk"
+
+          python3 mapqt/tools/repack_apk.py \
+            --base-apk "${{ steps.mode.outputs.base_apk }}" \
+            --assets-dir "${{ steps.payload.outputs.assets_dir }}" \
+            --version-name "${{ steps.payload.outputs.version }}" \
+            --version-code "${{ steps.payload.outputs.version_code }}" \
+            --output "${UNSIGNED_APK}"
+
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BUILD_TOOLS=$(ls -d "${SDK_ROOT}/build-tools/"* 2>/dev/null | sort -V | tail -n 1 || true)
+          if [[ -z "${BUILD_TOOLS}" || ! -x "${BUILD_TOOLS}/apksigner" ]]; then
+            yes | "${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+            "${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.0.0"
+            BUILD_TOOLS="${SDK_ROOT}/build-tools/36.0.0"
+          fi
+          echo "Using build-tools: ${BUILD_TOOLS}"
+
+          "${BUILD_TOOLS}/zipalign" -p -f 4 "${UNSIGNED_APK}" "${ALIGNED_APK}"
+          "${BUILD_TOOLS}/apksigner" sign \
+            --ks "${KEYSTORE_PATH}" \
+            --ks-pass "pass:${KEYSTORE_PASSWORD}" \
+            --ks-key-alias "${KEY_ALIAS}" \
+            --key-pass "pass:${KEY_PASSWORD}" \
+            --out "${SIGNED_APK}" \
+            "${ALIGNED_APK}"
+
+          "${BUILD_TOOLS}/apksigner" verify --verbose "${SIGNED_APK}"
+          BADGING=$("${BUILD_TOOLS}/aapt2" dump badging "${SIGNED_APK}" | head -n 1)
+          echo "aapt2 badging: ${BADGING}"
+          grep -q "versionCode='${{ steps.payload.outputs.version_code }}'" <<< "${BADGING}"
+          grep -q "versionName='${{ steps.payload.outputs.version }}'" <<< "${BADGING}"
+
+          echo "apk_path=${SIGNED_APK}" >> "$GITHUB_OUTPUT"
+
+      # ==================== WAY 2: FAST GRADLE BUILD (~2.5 min, no R8) ====================
+      - name: Checkout MaaFwApp Android host
+        if: steps.mode.outputs.effective == 'full_gradle'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.MAAFWAPP_REPO }}
+          ref: ${{ env.MAAFWAPP_REF }}
+          path: maafwapp
+
+      - name: Apply MAPQT Vietnamese UI, Portrait Display, Multi-stream OTA & Fast Build patches
+        if: steps.mode.outputs.effective == 'full_gradle'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 mapqt/android/patch_android_app.py maafwapp
+
+      - name: Download MaaFramework Android native libraries
+        if: steps.mode.outputs.effective == 'full_gradle'
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd maafwapp
+          python3 scripts/setup_maa_framework.py --tag "${MAAFW_TAG}" --abi "${TARGET_ABI}"
+
+      - name: Setup Java 17
+        if: steps.mode.outputs.effective == 'full_gradle'
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK
+        if: steps.mode.outputs.effective == 'full_gradle'
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK components
+        if: steps.mode.outputs.effective == 'full_gradle'
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager \
+            "platforms;android-37.0" \
+            "build-tools;36.0.0" \
+            "cmake;3.22.1"
+
       - name: Setup Gradle cache
+        if: steps.mode.outputs.effective == 'full_gradle'
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Android Release APK
+      - name: Build Android Release APK (arm64-v8a, no R8, build-cache)
+        if: steps.mode.outputs.effective == 'full_gradle'
+        id: gradle_build
         shell: bash
         working-directory: maafwapp
         env:
@@ -167,63 +274,32 @@ jobs:
           KEY_PASSWORD: ${{ steps.signing.outputs.key_password }}
         run: |
           set -euo pipefail
-          cat <<EOF > local.properties
-          sdk.dir=${ANDROID_HOME}
-          build.releaseAbi=${{ matrix.abi }}
-          EOF
+          printf 'sdk.dir=%s\nbuild.releaseAbi=%s\n' "${ANDROID_HOME}" "${TARGET_ABI}" > local.properties
           chmod +x gradlew
-          ./gradlew :app:assembleRelease --no-daemon
+          ./gradlew :app:assembleRelease --build-cache --no-daemon
+          APK_SRC=$(find app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' ! -name '*-unsigned.apk' | head -n 1)
+          if [[ -z "${APK_SRC}" ]]; then
+            echo "ERROR: Signed release APK not found!"
+            ls -la app/build/outputs/apk/release || true
+            exit 1
+          fi
+          echo "apk_path=$(realpath "${APK_SRC}")" >> "$GITHUB_OUTPUT"
 
-      - name: Collect and verify APK
+      # ==================== COLLECT & PUBLISH ====================
+      - name: Collect release assets
         id: collect
         shell: bash
         run: |
           set -euo pipefail
-          APK_SRC=$(find maafwapp/app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' ! -name '*-unsigned.apk' | head -n 1)
-          if [[ -z "${APK_SRC}" ]]; then
-            echo "ERROR: Signed release APK not found!"
-            ls -la maafwapp/app/build/outputs/apk/release || true
-            exit 1
+          if [[ "${{ steps.mode.outputs.effective }}" == "fast_repack" ]]; then
+            APK_SRC="${{ steps.repack.outputs.apk_path }}"
+          else
+            APK_SRC="${{ steps.gradle_build.outputs.apk_path }}"
           fi
-          OUT_DIR="${RUNNER_TEMP}/apk-out-${{ matrix.abi }}"
+          OUT_DIR="${RUNNER_TEMP}/release-assets"
           mkdir -p "${OUT_DIR}"
           if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
-            OUT_NAME="MAPQT-android-${{ matrix.abi }}-${{ steps.payload.outputs.version }}.apk"
-          else
-            OUT_NAME="MAPQT-android-${{ matrix.abi }}-latest.apk"
-          fi
-          cp "${APK_SRC}" "${OUT_DIR}/${OUT_NAME}"
-          (cd "${OUT_DIR}" && sha256sum "${OUT_NAME}" > "${OUT_NAME}.sha256")
-          ls -lh "${OUT_DIR}"
-          echo "out_dir=${OUT_DIR}" >> "$GITHUB_OUTPUT"
-
-      - name: Upload Android APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: MAPQT-android-${{ matrix.abi }}
-          path: ${{ steps.collect.outputs.out_dir }}
-          if-no-files-found: error
-          retention-days: 30
-
-  release-android:
-    name: Publish Android APK to GitHub Releases
-    needs: build-android
-    runs-on: ubuntu-latest
-    if: ${{ github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') }}
-    steps:
-      - name: Download Android APK artifacts
-        uses: actions/download-artifact@v4
-        with:
-          pattern: MAPQT-android-*
-          path: release-assets
-          merge-multiple: true
-
-      - name: Determine release target
-        id: release_meta
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            OUT_NAME="MAPQT-android-${TARGET_ABI}-${{ steps.payload.outputs.version }}.apk"
             TAG="${GITHUB_REF#refs/tags/}"
             IS_PRE=false
             if [[ "${TAG}" =~ (alpha|beta|rc|dev|ci) ]]; then
@@ -231,33 +307,44 @@ jobs:
             fi
             NAME="MAPQT ${TAG}"
           else
+            OUT_NAME="MAPQT-android-${TARGET_ABI}-latest.apk"
             TAG="android-latest"
             IS_PRE=true
             NAME="MAPQT Android Latest (Shizuku / Portrait 720x1280)"
           fi
+          cp "${APK_SRC}" "${OUT_DIR}/${OUT_NAME}"
+          (cd "${OUT_DIR}" && sha256sum "${OUT_NAME}" > "${OUT_NAME}.sha256")
+          printf '%s\n' "${{ steps.mode.outputs.shell_hash }}" > "${OUT_DIR}/base-shell.hash"
+          ls -lh "${OUT_DIR}"
+          echo "out_dir=${OUT_DIR}" >> "$GITHUB_OUTPUT"
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "name=${NAME}" >> "$GITHUB_OUTPUT"
           echo "prerelease=${IS_PRE}" >> "$GITHUB_OUTPUT"
-          ls -lh release-assets
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MAPQT-android-arm64-v8a
+          path: ${{ steps.collect.outputs.out_dir }}
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Publish to GitHub Release
+        if: ${{ github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') }}
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ steps.release_meta.outputs.tag }}
-          name: ${{ steps.release_meta.outputs.name }}
-          prerelease: ${{ steps.release_meta.outputs.prerelease }}
-          make_latest: ${{ steps.release_meta.outputs.prerelease == 'false' && 'true' || 'false' }}
-          files: release-assets/*
+          tag_name: ${{ steps.collect.outputs.tag }}
+          name: ${{ steps.collect.outputs.name }}
+          prerelease: ${{ steps.collect.outputs.prerelease }}
+          make_latest: ${{ steps.collect.outputs.prerelease == 'false' && 'true' || 'false' }}
+          files: ${{ steps.collect.outputs.out_dir }}/*
           body: |
-            ### MAPQT — Android APK (Shizuku / Root — Màn hình dọc `720×1280`)
+            ### MAPQT — Android APK (`arm64-v8a`, Shizuku / Root — Màn hình dọc `720×1280`)
 
-            - **Điện thoại Android thật:** tải và cài `MAPQT-android-arm64-v8a-*.apk`
-            - **Giả lập Android x86 trên PC:** tải và cài `MAPQT-android-x86_64-*.apk`
-            - *(File `.sha256` chỉ dùng để kiểm tra toàn vẹn checksum, không cần cài trên điện thoại.)*
+            - **Điện thoại Android:** tải và cài `MAPQT-android-arm64-v8a-*.apk` (cài đè trực tiếp không mất cấu hình).
+            - *(File `.sha256` và `base-shell.hash` dùng cho kiểm tra toàn vẹn và tăng tốc build CI, không cần tải.)*
+            - Chế độ build: `${{ steps.mode.outputs.effective }}`
 
             **Hỗ trợ:**
             - Server: **EROLABS (English)**, **EROLABS (繁體中文)**, **Nutaku (English)** (`com.emm.erolabs` / `com.ignite.qt` + tùy chọn dự phòng `com.emm.gs`).
-            - Giao diện 100% **Tiếng Việt** (`PP-OCRv6 small` đa ngôn ngữ).
-            - Cài **song song an toàn với MCCA** (`com.aliothmoon.maafw.mapqt`).
-            - **Cập nhật OTA 1 chạm trong app:** mở *Cài đặt → Cập nhật* (mặc định dùng **GitHub Releases**).
-            - **Khuyến nghị:** Khởi động **Shizuku** trước, cấp quyền cho MAPQT, dùng **Màn hình ảo 720P (`720×1280`)**.
+            - Giao diện 100% **Tiếng Việt** (`PP-OCRv6 small` đa ngôn ngữ), tải OTA **8 luồng song song**.
