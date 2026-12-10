@@ -15,7 +15,9 @@
         "post_delay": 1500,
         "timeout": 6000,
         "next": [
-            "PQT_Dungeons_SelectBranch",
+            "PQT_Dungeons_SelectBranch"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },
@@ -35,7 +37,9 @@
         "post_delay": 1200,
         "timeout": 6000,
         "next": [
-            "PQT_Dungeons_Fight",
+            "PQT_Dungeons_Fight"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },
@@ -56,9 +60,11 @@
         "action": "Click",
         "post_delay": 2500,
         "max_hit": 5,
-        "timeout": 6000,
+        "timeout": 120000,
         "next": [
-            "PQT_Dungeons_Result",
+            "PQT_Dungeons_Result"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },
@@ -81,7 +87,9 @@
         "post_delay": 1800,
         "timeout": 120000,
         "next": [
-            "PQT_Dungeons_Fight",
+            "PQT_Dungeons_Fight"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     }

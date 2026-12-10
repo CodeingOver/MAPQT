@@ -495,7 +495,9 @@
                     "pipeline_override": {
                         "PQT_Story_Dispatch": {
                             "next": [
-                                "PQT_Story_Sweep",
+                                "PQT_Story_Sweep"
+                            ],
+                            "on_error": [
                                 "PQT_ReturnHome"
                             ]
                         }
@@ -507,7 +509,9 @@
                     "pipeline_override": {
                         "PQT_Story_Dispatch": {
                             "next": [
-                                "PQT_Story_BattleStart",
+                                "PQT_Story_BattleStart"
+                            ],
+                            "on_error": [
                                 "PQT_ReturnHome"
                             ]
                         }
@@ -597,7 +601,9 @@
                         },
                         "PQT_Portal_TapBuilding": {
                             "next": [
-                                "PQT_Portal_MaterialTab",
+                                "PQT_Portal_MaterialTab"
+                            ],
+                            "on_error": [
                                 "PQT_ReturnHome"
                             ]
                         }
@@ -616,7 +622,9 @@
                         },
                         "PQT_Portal_TapBuilding": {
                             "next": [
-                                "PQT_Portal_MaterialTab",
+                                "PQT_Portal_MaterialTab"
+                            ],
+                            "on_error": [
                                 "PQT_ReturnHome"
                             ]
                         }
@@ -635,7 +643,9 @@
                     "pipeline_override": {
                         "PQT_Portal_PickStage": {
                             "next": [
-                                "PQT_Portal_Sweep",
+                                "PQT_Portal_Sweep"
+                            ],
+                            "on_error": [
                                 "PQT_ReturnHome"
                             ]
                         }
@@ -647,7 +657,9 @@
                     "pipeline_override": {
                         "PQT_Portal_PickStage": {
                             "next": [
-                                "PQT_Portal_BattleStart",
+                                "PQT_Portal_BattleStart"
+                            ],
+                            "on_error": [
                                 "PQT_ReturnHome"
                             ]
                         }
@@ -758,7 +770,9 @@
                         "PQT_Explore_SelectMission": {
                             "next": [
                                 "PQT_Explore_AutoSelect",
-                                "PQT_Explore_Start",
+                                "PQT_Explore_Start"
+                            ],
+                            "on_error": [
                                 "PQT_ReturnHome"
                             ]
                         }
@@ -770,7 +784,9 @@
                     "pipeline_override": {
                         "PQT_Explore_SelectMission": {
                             "next": [
-                                "PQT_Explore_Start",
+                                "PQT_Explore_Start"
+                            ],
+                            "on_error": [
                                 "PQT_ReturnHome"
                             ]
                         }
@@ -790,7 +806,9 @@
                         "PQT_Arena_TargetGate": {
                             "next": [
                                 "PQT_Arena_PickBot",
-                                "PQT_Arena_Fight",
+                                "PQT_Arena_Fight"
+                            ],
+                            "on_error": [
                                 "PQT_ReturnHome"
                             ]
                         }
@@ -802,7 +820,9 @@
                     "pipeline_override": {
                         "PQT_Arena_TargetGate": {
                             "next": [
-                                "PQT_Arena_Fight",
+                                "PQT_Arena_Fight"
+                            ],
+                            "on_error": [
                                 "PQT_ReturnHome"
                             ]
                         }
@@ -919,7 +939,9 @@
                             "next": [
                                 "PQT_Tower_Reset",
                                 "PQT_Tower_Difficulty",
-                                "PQT_Tower_Fight",
+                                "PQT_Tower_Fight"
+                            ],
+                            "on_error": [
                                 "PQT_ReturnHome"
                             ]
                         }
@@ -932,7 +954,9 @@
                         "PQT_Tower_ResetGate": {
                             "next": [
                                 "PQT_Tower_Difficulty",
-                                "PQT_Tower_Fight",
+                                "PQT_Tower_Fight"
+                            ],
+                            "on_error": [
                                 "PQT_ReturnHome"
                             ]
                         }

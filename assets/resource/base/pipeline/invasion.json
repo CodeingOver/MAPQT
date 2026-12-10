@@ -14,7 +14,9 @@
         "post_delay": 1500,
         "timeout": 6000,
         "next": [
-            "PQT_Invasion_Fight",
+            "PQT_Invasion_Fight"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },
@@ -35,10 +37,12 @@
         "action": "Click",
         "post_delay": 2500,
         "max_hit": 2,
-        "timeout": 6000,
+        "timeout": 120000,
         "next": [
             "PQT_Invasion_Auto",
-            "PQT_Invasion_Result",
+            "PQT_Invasion_Result"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },
@@ -56,9 +60,11 @@
         "action": "Click",
         "post_delay": 3000,
         "max_hit": 2,
-        "timeout": 10000,
+        "timeout": 120000,
         "next": [
-            "PQT_Invasion_Result",
+            "PQT_Invasion_Result"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },
@@ -81,7 +87,9 @@
         "post_delay": 1800,
         "timeout": 120000,
         "next": [
-            "PQT_Invasion_Fight",
+            "PQT_Invasion_Fight"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     }

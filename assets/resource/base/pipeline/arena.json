@@ -22,7 +22,9 @@
         "next": [
             "PQT_Arena_NoAttempts",
             "PQT_Arena_PickBot",
-            "PQT_Arena_Fight",
+            "PQT_Arena_Fight"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },
@@ -43,7 +45,9 @@
         "max_hit": 1,
         "timeout": 4000,
         "next": [
-            "PQT_Arena_TargetGate",
+            "PQT_Arena_TargetGate"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },
@@ -53,9 +57,12 @@
         "next": [
             "PQT_Arena_NoAttempts",
             "PQT_Arena_PickBot",
-            "PQT_Arena_Fight",
+            "PQT_Arena_Fight"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
-        ]
+        ],
+        "timeout": 6000
     },
     "PQT_Arena_PickBot": {
         "recognition": "OCR",
@@ -74,7 +81,9 @@
         "timeout": 4000,
         "next": [
             "PQT_Arena_Fight",
-            "PQT_Arena_Result",
+            "PQT_Arena_Result"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },
@@ -94,9 +103,11 @@
         "action": "Click",
         "post_delay": 2500,
         "max_hit": 5,
-        "timeout": 6000,
+        "timeout": 120000,
         "next": [
-            "PQT_Arena_Result",
+            "PQT_Arena_Result"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },
@@ -118,7 +129,9 @@
         "post_delay": 1800,
         "timeout": 120000,
         "next": [
-            "PQT_Arena_TargetGate",
+            "PQT_Arena_TargetGate"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },
@@ -143,7 +156,9 @@
         "post_delay": 1500,
         "timeout": 6000,
         "next": [
-            "PQT_GrandArena_Open",
+            "PQT_GrandArena_Open"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },
@@ -162,7 +177,9 @@
         "post_delay": 1500,
         "timeout": 5000,
         "next": [
-            "PQT_GrandArena_Fight",
+            "PQT_GrandArena_Fight"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },
@@ -182,9 +199,11 @@
         "action": "Click",
         "post_delay": 2500,
         "max_hit": 3,
-        "timeout": 6000,
+        "timeout": 120000,
         "next": [
-            "PQT_GrandArena_Result",
+            "PQT_GrandArena_Result"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },
@@ -206,7 +225,9 @@
         "post_delay": 1800,
         "timeout": 120000,
         "next": [
-            "PQT_GrandArena_Fight",
+            "PQT_GrandArena_Fight"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },

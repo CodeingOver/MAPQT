@@ -28,7 +28,9 @@
         "post_delay": 1500,
         "timeout": 2000,
         "next": [
-            "PQT_Tower_ResetGate",
+            "PQT_Tower_ResetGate"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },
@@ -54,7 +56,9 @@
         "post_delay": 1500,
         "timeout": 4000,
         "next": [
-            "PQT_Tower_ResetGate",
+            "PQT_Tower_ResetGate"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },
@@ -64,9 +68,12 @@
         "next": [
             "PQT_Tower_Reset",
             "PQT_Tower_Difficulty",
-            "PQT_Tower_Fight",
+            "PQT_Tower_Fight"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
-        ]
+        ],
+        "timeout": 6000
     },
     "PQT_Tower_Reset": {
         "recognition": "OCR",
@@ -106,7 +113,9 @@
         "max_hit": 1,
         "timeout": 3000,
         "next": [
-            "PQT_Tower_Fight",
+            "PQT_Tower_Fight"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },
@@ -127,12 +136,14 @@
         "action": "Click",
         "post_delay": 2500,
         "max_hit": 12,
-        "timeout": 6000,
+        "timeout": 120000,
         "next": [
             "PQT_Tower_CardFlip",
             "PQT_Popup_PurchaseGuard",
             "PQT_ConfirmButton",
-            "PQT_Tower_Fight",
+            "PQT_Tower_Fight"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },
@@ -161,7 +172,9 @@
         "next": [
             "PQT_Popup_PurchaseGuard",
             "PQT_ConfirmButton",
-            "PQT_Tower_Fight",
+            "PQT_Tower_Fight"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     }

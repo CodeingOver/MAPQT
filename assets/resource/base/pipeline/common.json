@@ -14,9 +14,11 @@
         "action": "Click",
         "post_delay": 1200,
         "max_hit": 10,
-        "timeout": 4000,
+        "timeout": 3000,
         "next": [
-            "PQT_Popup_Close",
+            "PQT_Popup_Close"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },
@@ -85,7 +87,8 @@
             "PQT_TapMainTab",
             "PQT_TapBackIcon",
             "PQT_TapBackButton"
-        ]
+        ],
+        "timeout": 5000
     },
     "PQT_TapMainTab": {
         "recognition": "OCR",
@@ -186,7 +189,10 @@
             20,
             20
         ],
-        "post_delay": 700
+        "post_delay": 700,
+        "next": [
+            "PQT_ReturnHome"
+        ]
     },
     "PQT_Reconnect": {
         "recognition": "OCR",

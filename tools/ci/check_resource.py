@@ -50,6 +50,35 @@ def check_json_syntax_and_regex(dirs: List[Path]) -> bool:
                             f"boost::regex does not support \\uXXXX escape in pattern {pattern!r}"
                         )
                         ok = False
+    # Guard against DirectHit nodes placed inside multi-element next[] lists
+    # (which would short-circuit MaaFramework polling on frame 1 instead of waiting for timeout).
+    all_nodes: dict[str, dict] = {}
+    for base_dir in dirs:
+        pipeline_dir = base_dir / "pipeline"
+        if not pipeline_dir.is_dir():
+            continue
+        for json_file in sorted(pipeline_dir.rglob("*.json")):
+            try:
+                data = json.loads(json_file.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                continue
+            if isinstance(data, dict):
+                for k, v in data.items():
+                    if isinstance(v, dict):
+                        merged = dict(all_nodes.get(k, {}))
+                        merged.update(v)
+                        all_nodes[k] = merged
+    direct_hits = {k for k, v in all_nodes.items() if v.get("recognition") == "DirectHit"}
+    for node_name, node_body in all_nodes.items():
+        nx = node_body.get("next")
+        if isinstance(nx, list) and len(nx) > 1:
+            dh = [item for item in nx if item in direct_hits]
+            if dh:
+                print(
+                    f"[ERROR] node '{node_name}': DirectHit node(s) {dh} inside multi-item next={nx} "
+                    "will short-circuit polling on frame 1; move fallback to on_error instead."
+                )
+                ok = False
     return ok
 
 

@@ -23,7 +23,9 @@
         "timeout": 4000,
         "next": [
             "PQT_Explore_ClaimDone",
-            "PQT_Explore_SelectMission",
+            "PQT_Explore_SelectMission"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },
@@ -46,7 +48,9 @@
             "PQT_Popup_PurchaseGuard",
             "PQT_ConfirmButton",
             "PQT_Explore_ClaimDone",
-            "PQT_Explore_SelectMission",
+            "PQT_Explore_SelectMission"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },
@@ -67,10 +71,12 @@
         "timeout": 4000,
         "next": [
             "PQT_Explore_AutoSelect",
-            "PQT_Explore_Start",
-            "PQT_ReturnHome"
+            "PQT_Explore_Start"
         ],
-        "order_by": "Vertical"
+        "order_by": "Vertical",
+        "on_error": [
+            "PQT_ReturnHome"
+        ]
     },
     "PQT_Explore_AutoSelect": {
         "recognition": "OCR",
@@ -88,7 +94,9 @@
         "post_delay": 1000,
         "timeout": 4000,
         "next": [
-            "PQT_Explore_Start",
+            "PQT_Explore_Start"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     },
@@ -109,7 +117,9 @@
         "next": [
             "PQT_Popup_PurchaseGuard",
             "PQT_ConfirmButton",
-            "PQT_Explore_SelectMission",
+            "PQT_Explore_SelectMission"
+        ],
+        "on_error": [
             "PQT_ReturnHome"
         ]
     }
